@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayşe AI - Otomotiv Satış Asistanınız</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <img src="images/caralo.png" alt="Ayşe AI" class="logo-img">
+            </a>
+            <div class="nav-links">
+                <a href="#features">Özellikler</a>
+                <a href="#how-it-works">Nasıl Çalışır</a>
+                <a href="#contact" class="btn btn-nav" id="demo-request-btn">Demo İste</a>
+            </div>
+            <button class="mobile-menu-btn" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+        <div class="mobile-nav">
+            <a href="#features">Özellikler</a>
+            <a href="#how-it-works">Nasıl Çalışır</a>
+            <a href="#contact" class="btn btn-nav" id="demo-request-btn-mobile">Demo İste</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg">
+            <div class="hero-gradient"></div>
+            <div class="hero-grid"></div>
+        </div>
+        <div class="container hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="badge-icon">🚗</span>
+                    <span>Otomotiv Bayileri İçin AI Satış Asistanı</span>
+                </div>
+                <h1 class="hero-title">
+                    Showroom'unuzun 
+                    <span class="gradient-text">7/24 Açık</span> 
+                    Satış Danışmanı
+                </h1>
+                <p class="hero-description">
+                    Ayşe AI, otomobil bayileri için tasarlanmış yapay zeka satış asistanı. 
+                    Araç fiyatları, teknik özellikler, kampanyalar hakkında müşterilerle konuşur,
+                    test sürüşü randevusu alır ve sıcak müşterileri size yönlendirir.
+                </p>
+                <div class="hero-cta">
+                    <a href="#contact" class="btn btn-primary btn-large" id="hero-demo-btn">
+                        <span>Ücretsiz Demo</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </a>
+                    <a href="#how-it-works" class="btn btn-secondary btn-large">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polygon points="10 8 16 12 10 16 10 8" fill="currentColor"/>
+                        </svg>
+                        <span>Nasıl Çalışır?</span>
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number">%40</span>
+                        <span class="stat-label">Daha Fazla Randevu</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat">
+                        <span class="stat-number">7/24</span>
+                        <span class="stat-label">Kesintisiz Hizmet</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat">
+                        <span class="stat-number">%100</span>
+                        <span class="stat-label">Türkçe Konuşma</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="phone-mockup">
+                    <div class="phone-screen">
+                        <div class="call-interface">
+                            <div class="caller-avatar">
+                                <span>🤖</span>
+                            </div>
+                            <div class="caller-name">Ayşe AI</div>
+                            <div class="call-status">Görüşme devam ediyor...</div>
+                            <div class="call-timer">02:34</div>
+                            <div class="call-transcript">
+                                <div class="message ai">
+                                    <span class="speaker">Ayşe:</span>
+                                    Merhaba, X Showroom'dan arıyorum. Size nasıl yardımcı olabilirim?
+                                </div>
+                                <div class="message customer">
+                                    <span class="speaker">Müşteri:</span>
+                                    Tonale fiyatları hakkında bilgi alabilir miyim?
+                                </div>
+                                <div class="message ai">
+                                    <span class="speaker">Ayşe:</span>
+                                    Tabii, Tonale yaklaşık iki buçuk milyon lira civarında...
+                                </div>
+                            </div>
+                            <div class="call-controls">
+                                <div class="control-btn mute">🎤</div>
+                                <div class="control-btn end">📞</div>
+                                <div class="control-btn speaker">🔊</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Integration Logos - Right Side of Phone -->
+                <div class="integration-logos-right">
+                    <!-- Flow Arrow from Logos to Phone -->
+                    <div class="flow-arrow">
+                        <svg width="80" height="100%" viewBox="0 0 80 400" class="flow-arrow-svg">
+                            <defs>
+                                <linearGradient id="flowGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" style="stop-color:#6366f1;stop-opacity:0.8" />
+                                    <stop offset="50%" style="stop-color:#8b5cf6;stop-opacity:0.6" />
+                                    <stop offset="100%" style="stop-color:#6366f1;stop-opacity:0" />
+                                </linearGradient>
+                                <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                                    <polygon points="0 0, 10 3, 0 6" fill="#6366f1" />
+                                </marker>
+                            </defs>
+                            <path id="flowPath" d="M 10 50 Q 20 100, 10 150 Q 0 200, 10 250 Q 20 300, 10 350" 
+                                  stroke="url(#flowGradient)" stroke-width="2" fill="none" 
+                                  marker-end="url(#arrowhead)" class="flow-path" />
+                            <circle class="flow-particle" r="4" fill="#6366f1">
+                                <animateMotion dur="3s" repeatCount="indefinite">
+                                    <mpath href="#flowPath" />
+                                </animateMotion>
+                                <animate attributeName="opacity" values="0;1;1;0" dur="3s" repeatCount="indefinite" />
+                            </circle>
+                        </svg>
+                    </div>
+                    
+                    <div class="integration-logo-item" title="HubSpot">
+                        <div class="logo-container logo-pulse">
+                            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/hubspot.svg" alt="HubSpot" loading="eager" />
+                        </div>
+                        <span class="logo-label">HubSpot</span>
+                    </div>
+                    <div class="integration-logo-item" title="Salesforce">
+                        <div class="logo-container logo-pulse">
+                            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/salesforce.svg" alt="Salesforce" loading="eager" />
+                        </div>
+                        <span class="logo-label">Salesforce</span>
+                    </div>
+                    <div class="integration-logo-item" title="Google Sheets">
+                        <div class="logo-container logo-pulse">
+                            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/googlesheets.svg" alt="Google Sheets" loading="eager" />
+                        </div>
+                        <span class="logo-label">Google Sheets</span>
+                    </div>
+                    <div class="integration-logo-item" title="Google Drive">
+                        <div class="logo-container logo-pulse">
+                            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/googledrive.svg" alt="Google Drive" loading="eager" />
+                        </div>
+                        <span class="logo-label">Google Drive</span>
+                    </div>
+
+                    <div class="integration-logo-item" title="Notion">
+                        <div class="logo-container logo-pulse">
+                            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/notion.svg" alt="Notion" loading="eager" />
+                        </div>
+                        <span class="logo-label">Notion</span>
+                    </div>
+                    <div class="integration-logo-item" title="Slack">
+                        <div class="logo-container logo-pulse">
+                            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/slack.svg" alt="Slack" loading="eager" />
+                        </div>
+                        <span class="logo-label">Slack</span>
+                    </div>
+                    <div class="integration-logo-item" title="Microsoft Teams">
+                        <div class="logo-container logo-pulse">
+                            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/microsoftteams.svg" alt="Microsoft Teams" loading="eager" />
+                        </div>
+                        <span class="logo-label">Microsoft Teams</span>
+                    </div>
+                </div>
+                
+                <div class="floating-card card-1">
+                    <div class="card-icon">🔥</div>
+                    <div class="card-content">
+                        <div class="card-title">Sıcak Müşteri</div>
+                        <div class="card-value">Lead Skor: 85</div>
+                    </div>
+                </div>
+                <div class="floating-card card-2">
+                    <div class="card-icon">📅</div>
+                    <div class="card-content">
+                        <div class="card-title">Randevu Alındı</div>
+                        <div class="card-value">Yarın 14:00</div>
+                    </div>
+                </div>
+                <div class="floating-card card-3">
+                    <div class="card-icon">📱</div>
+                    <div class="card-content">
+                        <div class="card-title">WhatsApp Takip</div>
+                        <div class="card-value">Otomatik Gönderim</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brands Section 
+    <section class="brands">
+        <div class="container">
+            <p class="brands-label">🚗 Otomotiv Bayileri İçin Özel Tasarlandı</p>
+            <div class="brands-logos">
+                <div class="brand-logo">Alfa Romeo</div>
+                <div class="brand-logo">Jeep</div>
+                <div class="brand-logo">Toyota</div>
+                <div class="brand-logo">BMW</div>
+                <div class="brand-logo">Mercedes</div>
+                <div class="brand-logo">Audi</div>
+                <div class="brand-logo">Volkswagen</div>
+                <div class="brand-logo">Fiat</div>
+            </div>
+        </div>
+    </section>  -->
+    
+    <!-- Automotive Specific Section -->
+    <section class="automotive-focus">
+        <div class="container">
+            <div class="auto-grid">
+                <div class="auto-card">
+                    <div class="auto-icon">🚙</div>
+                    <h3>Araç Bilgisi</h3>
+                    <p>Motor, donanım, yakıt tüketimi, bagaj hacmi... Tüm teknik detayları müşteriye anlatır.</p>
+                </div>
+                <div class="auto-card">
+                    <div class="auto-icon">💰</div>
+                    <h3>Fiyat & Kampanya</h3>
+                    <p>Güncel fiyat listeleri, takas indirimleri ve kredi seçeneklerini anında sunar.</p>
+                </div>
+                <div class="auto-card">
+                    <div class="auto-icon">🏎️</div>
+                    <h3>Test Sürüşü</h3>
+                    <p>Müşteriyi ikna eder ve otomatik olarak test sürüşü randevusu oluşturur.</p>
+                </div>
+                <div class="auto-card">
+                    <div class="auto-icon">📊</div>
+                    <h3>Lead Skorlama</h3>
+                    <p>Her görüşmeyi analiz eder: Sıcak müşteri mi, sadece bilgi mi topluyor?</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Özellikler</span>
+                <h2 class="section-title">Satış Ekibinizin <span class="gradient-text">Süper Gücü</span></h2>
+                <p class="section-description">
+                    Ayşe AI, müşteri görüşmelerinden randevu yönetimine kadar 
+                    tüm süreçleri otomatikleştirir.
+                </p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Sesli Görüşme</h3>
+                    <p class="feature-description">
+                        Gerçek bir insan gibi Türkçe konuşur. Müşteri sorularını anlar ve doğal yanıtlar verir.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 20V10M18 20V4M6 20v-4"/>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Lead Puanlama</h3>
+                    <p class="feature-description">
+                        Her görüşmeyi analiz eder, müşterileri sıcak/ılımlı/soğuk olarak sınıflandırır.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                            <line x1="16" y1="2" x2="16" y2="6"/>
+                            <line x1="8" y1="2" x2="8" y2="6"/>
+                            <line x1="3" y1="10" x2="21" y2="10"/>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Randevu Yönetimi</h3>
+                    <p class="feature-description">
+                        Otomatik randevu alır, takvime ekler ve hatırlatma gönderir.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">WhatsApp Entegrasyonu</h3>
+                    <p class="feature-description">
+                        Görüşme sonrası otomatik WhatsApp mesajı ve takip hatırlatmaları.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/>
+                            <line x1="12" y1="17" x2="12.01" y2="17"/>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Bilgi Bankası (RAG)</h3>
+                    <p class="feature-description">
+                        Fiyat listeleri, teknik özellikler ve kampanyaları anında müşteriye aktarır.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Outbound Arama</h3>
+                    <p class="feature-description">
+                        Potansiyel müşterilere otomatik arama yaparak ilk teması sağlar. Reklamlardan gelen telefon numaraları otomatik olarak sisteme akar ve aranır.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                            <path d="M2 17l10 5 10-5"/>
+                            <path d="M2 12l10 5 10-5"/>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Otomatik Öğrenme</h3>
+                    <p class="feature-description">
+                        Her görüşmeden öğrenir, başarılı satış tekniklerini analiz eder ve kendini sürekli geliştirir.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="20" x2="18" y2="10"/>
+                            <line x1="12" y1="20" x2="12" y2="4"/>
+                            <line x1="6" y1="20" x2="6" y2="14"/>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Gelişmiş Dashboard</h3>
+                    <p class="feature-description">
+                        En yoğun saatleri, en çok ilgilenen modelleri ve müşteri itirazlarını detaylı analizlerle gösterir.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            <path d="M9 12l2 2 4-4"/>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">CRM Entegrasyonları</h3>
+                    <p class="feature-description">
+                        HubSpot, Salesforce, Google Sheets ve diğer sistemlerle entegrasyon. Reklamlardan gelen telefon numaraları otomatik olarak sisteme akar ve aranır.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Nasıl Çalışır?</span>
+                <h2 class="section-title">4 Adımda <span class="gradient-text">Satışlarınızı Artırın</span></h2>
+            </div>
+            
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">01</div>
+                    <div class="step-content">
+                        <h3>Bağlantıyı Kuralım</h3>
+                        <p>Mevcut telefon sisteminize Ayşe AI'ı bağlayalım. Twilio veya mevcut santral ile entegre olur.</p>
+                    </div>
+                    <div class="step-visual">
+                        <div class="step-icon">🔌</div>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">02</div>
+                    <div class="step-content">
+                        <h3>Bilgi Yükleyin</h3>
+                        <p>Fiyat listesi, teknik özellikler ve kampanya bilgilerini yükleyin. AI bunları öğrenir.</p>
+                    </div>
+                    <div class="step-visual">
+                        <div class="step-icon">📚</div>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">03</div>
+                    <div class="step-content">
+                        <h3>CRM Entegrasyonu</h3>
+                        <p>HubSpot, Salesforce gibi CRM sistemlerinizle entegre edin. Reklamlardan gelen telefon numaraları otomatik olarak sisteme akar ve aranır.</p>
+                    </div>
+                    <div class="step-visual">
+                        <div class="step-icon">🔗</div>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">04</div>
+                    <div class="step-content">
+                        <h3>Satışları İzleyin</h3>
+                        <p>Dashboard'dan görüşmeleri, randevuları ve lead skorlarını anlık takip edin.</p>
+                    </div>
+                    <div class="step-visual">
+                        <div class="step-icon">📊</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Preview -->
+    <section class="dashboard-preview">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Dashboard</span>
+                <h2 class="section-title">Tüm Veriler <span class="gradient-text">Tek Ekranda</span></h2>
+            </div>
+            <div class="dashboard-mockup">
+                <div class="dashboard-frame">
+                    <div class="dashboard-header">
+                        <div class="window-controls">
+                            <span class="control red"></span>
+                            <span class="control yellow"></span>
+                            <span class="control green"></span>
+                        </div>
+                        <div class="dashboard-url">dashboard.ayseai.com</div>
+                    </div>
+                    <div class="dashboard-content">
+                        <div class="dash-sidebar">
+                            <div class="dash-logo">🤖 Ayşe AI</div>
+                            <div class="dash-menu">
+                                <div class="dash-menu-item active">📊 Dashboard</div>
+                                <div class="dash-menu-item">📞 Görüşmeler</div>
+                                <div class="dash-menu-item">📅 Randevular</div>
+                                <div class="dash-menu-item">📱 WhatsApp</div>
+                            </div>
+                        </div>
+                        <div class="dash-main">
+                            <div class="dash-cards">
+                                <div class="dash-card">
+                                    <div class="dash-card-title">Toplam Arama</div>
+                                    <div class="dash-card-value">156</div>
+                                </div>
+                                <div class="dash-card">
+                                    <div class="dash-card-title">Randevu</div>
+                                    <div class="dash-card-value">24</div>
+                                </div>
+                                <div class="dash-card">
+                                    <div class="dash-card-title">Ort. Skor</div>
+                                    <div class="dash-card-value">68</div>
+                                </div>
+                            </div>
+                            <div class="dash-chart">
+                                <div class="chart-bars">
+                                    <div class="bar" style="height: 40%"></div>
+                                    <div class="bar" style="height: 65%"></div>
+                                    <div class="bar" style="height: 85%"></div>
+                                    <div class="bar" style="height: 55%"></div>
+                                    <div class="bar" style="height: 70%"></div>
+                                    <div class="bar" style="height: 90%"></div>
+                                    <div class="bar" style="height: 60%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="contact" class="cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Satışlarınızı <span class="gradient-text">Dönüştürmeye</span> Hazır mısınız?</h2>
+                <p>15 dakikalık ücretsiz demo ile Ayşe AI'ın gücünü keşfedin.</p>
+                <form class="cta-form">
+                    <input type="text" placeholder="Şirket Adı" required>
+                    <input type="email" placeholder="E-posta Adresiniz" required>
+                    <input type="tel" placeholder="Telefon Numaranız" required>
+                    <button type="submit" class="btn btn-primary btn-large">
+                        Demo Talep Et
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <img src="images/caralo.png" alt="Ayşe AI" class="logo-img">
+                    </a>
+                    <p>Türkiye'nin ilk AI otomotiv satış asistanı.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Ürün</h4>
+                        <a href="#features">Özellikler</a>
+                        <a href="#how-it-works">Nasıl Çalışır</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Şirket</h4>
+                        <a href="#">Hakkımızda</a>
+                        <a href="#">Blog</a>
+                        <a href="#">Kariyer</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Destek</h4>
+                        <a href="#">Dokümantasyon</a>
+                        <a href="#">SSS</a>
+                        <a href="#">İletişim</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Ayşe AI. Tüm hakları saklıdır.</p>
+                <div class="footer-legal">
+                    <a href="#">Gizlilik Politikası</a>
+                    <a href="#">Kullanım Koşulları</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Demo Booking Modal -->
+    <div id="demo-modal" class="demo-modal">
+        <div class="demo-modal-overlay"></div>
+        <div class="demo-modal-content">
+            <button class="demo-modal-close" aria-label="Kapat">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 6L6 18M6 6l12 12"/>
+                </svg>
+            </button>
+            
+            <div class="demo-modal-body">
+                <!-- Left Panel: Demo Info -->
+                <div class="demo-info-panel">
+                    <div class="demo-brand">
+                        <div class="demo-logo">🤖</div>
+                        <div class="demo-brand-name">Ayşe AI</div>
+                    </div>
+                    <h2 class="demo-title">Ayşe AI Canlı Demo</h2>
+                    <p class="demo-description">
+                        Ayşe AI'ın en zor sorularınızı ve itirazlarınızı nasıl yönettiğini canlı izleyin ve çok daha fazlasını keşfedin!
+                    </p>
+                    <div class="demo-details" id="demo-details">
+                        <div class="demo-detail-item">
+                            <span class="demo-detail-icon">✓</span>
+                            <span>Onay gerekli</span>
+                        </div>
+                        <div class="demo-detail-item">
+                            <span class="demo-detail-icon">🕒</span>
+                            <span>30 dakika</span>
+                        </div>
+                        <div class="demo-detail-item">
+                            <span class="demo-detail-icon">🔗</span>
+                            <span>Organizatörün varsayılan uygulaması</span>
+                        </div>
+                        <div class="demo-detail-item">
+                            <span class="demo-detail-icon">🌍</span>
+                            <span>Europe/Istanbul</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Middle Panel: Calendar -->
+                <div class="demo-calendar-panel">
+                    <div class="calendar-header">
+                        <button class="calendar-nav-btn" id="prev-month">‹</button>
+                        <h3 class="calendar-month-year" id="calendar-month-year">Ocak 2026</h3>
+                        <button class="calendar-nav-btn" id="next-month">›</button>
+                    </div>
+                    <div class="calendar-weekdays">
+                        <div>PAZ</div>
+                        <div>PZT</div>
+                        <div>SAL</div>
+                        <div>ÇAR</div>
+                        <div>PER</div>
+                        <div>CUM</div>
+                        <div>CMT</div>
+                    </div>
+                    <div class="calendar-days" id="calendar-days"></div>
+                </div>
+
+                <!-- Right Panel: Time & Form -->
+                <div class="demo-form-panel">
+                    <div class="selected-date-info" id="selected-date-info">
+                        <span id="selected-date-text">Tarih seçin</span>
+                    </div>
+                    
+                    <div class="time-format-toggle">
+                        <button class="time-toggle-btn" data-format="12">12 sa</button>
+                        <button class="time-toggle-btn active" data-format="24">24 sa</button>
+                    </div>
+                    
+                    <div class="time-slots" id="time-slots">
+                        <p class="no-date-selected">Lütfen önce bir tarih seçin</p>
+                    </div>
+                    
+                    <div class="demo-form" id="demo-form" style="display: none;">
+                        <div class="form-group">
+                            <label for="demo-name">Adınız *</label>
+                            <input type="text" id="demo-name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="demo-email">Email *</label>
+                            <input type="email" id="demo-email" name="email" required>
+                        </div>
+        
+                        <p class="form-disclaimer">
+                            Devam ederek <a href="#">Şartlar</a> ve <a href="#">Gizlilik Politikası</a>'nı kabul etmiş olursunuz.
+                        </p>
+                        <div class="form-actions">
+                            <button type="button" class="btn-back" id="btn-back">Geri</button>
+                            <button type="submit" class="btn-confirm" id="btn-confirm">Onayla</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    
+    <!-- Vapi Button Widget -->
+    <script>
+      var vapiInstance = null;
+      const assistant = "f7abb271-e6d5-4fdc-8bea-7c9ea347d7bd";
+      // IMPORTANT: Use PUBLIC API Key (starts with 'pk_') for frontend, NOT private key
+      // Get it from: Vapi Dashboard → Settings → API Keys → Public Key
+      const apiKey = "76473afb-6fd2-44d8-affc-6b040bd924d3"; // Replace with your pk_... key from Vapi Dashboard
+      
+      const buttonConfig = {
+        position: "bottom-right",
+        offset: "40px",
+        width: "60px",
+        height: "60px",
+        idle: {
+          color: `rgb(99, 102, 241)`, // Landing page mor temasına uygun
+          type: "pill",
+          title: "Şimdi Dene",
+          subtitle: "Ayşe AI ile konuş",
+          icon: `https://unpkg.com/lucide-static@0.321.0/icons/phone.svg`,
+        },
+        loading: {
+          color: `rgb(139, 92, 246)`, // Biraz daha açık mor
+          type: "pill",
+          title: "Bağlanıyor...",
+          subtitle: "Lütfen bekleyin",
+          icon: `https://unpkg.com/lucide-static@0.321.0/icons/loader-2.svg`,
+        },
+        active: {
+          color: `rgb(239, 68, 68)`, // Kırmızı - görüşme aktif
+          type: "pill",
+          title: "Görüşme Aktif",
+          subtitle: "Bitirmek için tıkla",
+          icon: `https://unpkg.com/lucide-static@0.321.0/icons/phone-off.svg`,
+        },
+      };
+
+      (function (d, t) {
+        var g = document.createElement(t),
+          s = d.getElementsByTagName(t)[0];
+        g.src =
+          "https://cdn.jsdelivr.net/gh/VapiAI/html-script-tag@latest/dist/assets/index.js";
+        g.defer = true;
+        g.async = true;
+        s.parentNode.insertBefore(g, s);
+
+        g.onload = function () {
+          // Validate API key format (warning only, don't block initialization)
+          if (!apiKey || (!apiKey.startsWith('pk_') && !apiKey.startsWith('va_'))) {
+            console.warn('⚠️ API Key format warning. Public key should start with "pk_"');
+            console.warn('Current key:', apiKey);
+            console.warn('Get your public key from: Vapi Dashboard → Settings → API Keys → Public Key');
+            // Don't return - continue anyway to show button
+          }
+          
+          console.log('🔑 Initializing Vapi SDK with assistant:', assistant);
+          
+          try {
+            vapiInstance = window.vapiSDK.run({
+              apiKey: apiKey,
+              assistant: assistant,
+              config: buttonConfig,
+            });
+            
+            vapiInstance.on('call-start', () => {
+              console.log('📞 Demo call started');
+            });
+            
+            vapiInstance.on('call-end', () => {
+              console.log('📴 Demo call ended');
+            });
+            
+            vapiInstance.on('error', (error) => {
+              console.error('❌ Vapi SDK Error:', error);
+              console.error('Error Type:', error.type);
+              console.error('Error Stage:', error.stage);
+              if (error.error) {
+                console.error('Error Details:', error.error);
+                if (error.error.error) {
+                  console.error('Nested Error:', error.error.error);
+                }
+              }
+              
+              // Show user-friendly error message
+              if (error.type === 'start-method-error') {
+                console.error('💡 Possible causes:');
+                console.error('1. Invalid API Key (should start with pk_)');
+                console.error('2. Invalid Assistant ID');
+                console.error('3. CORS issue (check browser console)');
+                console.error('4. Network connectivity issue');
+              }
+            });
+            
+            console.log('✅ Vapi SDK initialized successfully');
+          } catch (error) {
+            console.error('❌ Failed to initialize Vapi SDK:', error);
+            // Show button anyway even if initialization fails
+          }
+        };
+      })(document, "script");
+    </script>
+</body>
+</html>
