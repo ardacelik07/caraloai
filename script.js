@@ -273,29 +273,40 @@ document.addEventListener('DOMContentLoaded', () => {
     let selectedDate = null;
     let selectedTime = null;
     let timeFormat = '24'; // 12 or 24
-    
-    const monthNames = [
-        'Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran',
-        'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'
-    ];
-    
-    const dayNames = ['PAZ', 'PZT', 'SAL', 'ÇAR', 'PER', 'CUM', 'CMT'];
-    
+
+    const getDemoModal = () => {
+        const lang = window.__currentLang || 'en';
+        const t = window.__translations && window.__translations[lang] && window.__translations[lang].demoModal;
+        const fallback = {
+            selectDate: 'Tarih seçin',
+            selectDateFirst: 'Lütfen önce bir tarih seçin',
+            monthNames: ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'],
+            weekdaysFull: ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'],
+            weekday0: 'PAZ', weekday1: 'PZT', weekday2: 'SAL', weekday3: 'ÇAR', weekday4: 'PER', weekday5: 'CUM', weekday6: 'CMT',
+            sending: 'Gönderiliyor...',
+            requestReceived: 'Talebiniz Alındı!',
+            sendError: 'Gönderilemedi. Lütfen tekrar deneyin.',
+        };
+        return t ? { ...fallback, ...t } : fallback;
+    };
+
     const initCalendar = () => {
         renderCalendar();
         setupTimeFormatToggle();
         setupFormSubmission();
     };
-    
+
     const renderCalendar = () => {
         const calendarDays = document.getElementById('calendar-days');
         const monthYear = document.getElementById('calendar-month-year');
-        
+        const dm = getDemoModal();
+        const monthNames = dm.monthNames;
+
         if (!calendarDays || !monthYear) return;
-        
+
         const year = currentDate.getFullYear();
         const month = currentDate.getMonth();
-        
+
         monthYear.textContent = `${monthNames[month]} ${year}`;
         
         // Get first day of month and number of days
@@ -370,17 +381,22 @@ document.addEventListener('DOMContentLoaded', () => {
         
         if (!selectedDateInfo || !selectedDateText) return;
         
+        const dm = getDemoModal();
+        const dayNamesShort = [dm.weekday0, dm.weekday1, dm.weekday2, dm.weekday3, dm.weekday4, dm.weekday5, dm.weekday6];
+        const monthNames = dm.monthNames;
+        const weekdaysFull = dm.weekdaysFull;
+
         if (selectedDate) {
-            const dayName = dayNames[selectedDate.getDay()];
+            const dayName = dayNamesShort[selectedDate.getDay()];
             const day = selectedDate.getDate();
             selectedDateText.textContent = `${dayName} ${day}`;
-            
+
             // Update demo details
             const demoDetails = document.getElementById('demo-details');
             if (demoDetails) {
                 const dateStr = `${day} ${monthNames[selectedDate.getMonth()]} ${selectedDate.getFullYear()}`;
-                const dayNameFull = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'][selectedDate.getDay()];
-                
+                const dayNameFull = weekdaysFull[selectedDate.getDay()];
+
                 // Update date in demo details if needed
                 const dateItem = demoDetails.querySelector('.demo-detail-item:first-child');
                 if (dateItem) {
@@ -388,7 +404,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             }
         } else {
-            selectedDateText.textContent = 'Tarih seçin';
+            selectedDateText.textContent = dm.selectDate;
         }
     };
     
@@ -397,7 +413,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!timeSlots) return;
         
         if (!selectedDate) {
-            timeSlots.innerHTML = '<p class="no-date-selected">Lütfen önce bir tarih seçin</p>';
+            const msg = getDemoModal().selectDateFirst;
+            timeSlots.innerHTML = '<p class="no-date-selected" id="no-date-selected-p">' + msg + '</p>';
             return;
         }
         
@@ -459,12 +476,13 @@ document.addEventListener('DOMContentLoaded', () => {
             form.style.display = 'flex';
             
             // Update form with selected date/time
+            const dm = getDemoModal();
             const dateItem = document.querySelector('#demo-details .demo-detail-item:first-child');
             if (dateItem && selectedDate) {
                 const day = selectedDate.getDate();
-                const month = monthNames[selectedDate.getMonth()];
+                const month = dm.monthNames[selectedDate.getMonth()];
                 const year = selectedDate.getFullYear();
-                const dayNameFull = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'][selectedDate.getDay()];
+                const dayNameFull = dm.weekdaysFull[selectedDate.getDay()];
                 const timeStr = formatTime(selectedTime);
                 dateItem.innerHTML = `<span class="demo-detail-icon">🗓️</span><span>${day} ${month} ${year} ${dayNameFull}</span><br><span style="margin-left: 32px;">${timeStr}-${add30Minutes(selectedTime)}</span>`;
             }
@@ -482,6 +500,52 @@ document.addEventListener('DOMContentLoaded', () => {
         return formatTime(`${newHours.toString().padStart(2, '0')}:${newMinutes.toString().padStart(2, '0')}`);
     };
     
+    // Demo form nereye gidecek? Seçenekler:
+    // 1) Formspree: formspreeId doldur → https://formspree.io adresinden ücretsiz form al, ID'yi yapıştır. Her başvuru e-postana düşer.
+    // 2) Kendi API: method: 'api', apiUrl: 'https://yourbackend.com/api/demo' → Body JSON: name, email, date, time, language
+    // 3) Sadece konsol: method: 'none' (geliştirme için)
+    window.DEMO_SUBMIT_CONFIG = {
+        method: 'formspree',           // 'formspree' | 'api' | 'none'
+        formspreeId: 'xpqjadno',      // https://formspree.io/f/xpqjadno
+        apiUrl: 'https://your-api.com/api/demo',
+    };
+
+    const submitDemoRequest = async (payload) => {
+        const config = window.DEMO_SUBMIT_CONFIG || {};
+        if (config.method === 'none') {
+            console.log('Demo Request (not sent):', payload);
+            return { ok: true };
+        }
+        if (config.method === 'formspree' && config.formspreeId) {
+            const formData = new FormData();
+            formData.append('name', payload.name);
+            formData.append('email', payload.email);
+            formData.append('company', payload.company || '');
+            formData.append('date', payload.date);
+            formData.append('time', payload.time);
+            formData.append('language', payload.language);
+            formData.append('_subject', 'Yeni Demo Talebi: ' + payload.name);
+            const res = await fetch('https://formspree.io/f/' + config.formspreeId, {
+                method: 'POST',
+                body: formData,
+                headers: { Accept: 'application/json' },
+            });
+            if (!res.ok) throw new Error('Formspree error');
+            return { ok: true };
+        }
+        if (config.method === 'api' && config.apiUrl) {
+            const res = await fetch(config.apiUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload),
+            });
+            if (!res.ok) throw new Error('API error');
+            return { ok: true };
+        }
+        console.log('Demo Request (no endpoint):', payload);
+        return { ok: true };
+    };
+
     const setupFormSubmission = () => {
         const form = document.getElementById('demo-form');
         const btnBack = document.getElementById('btn-back');
@@ -500,57 +564,87 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         
         if (btnConfirm && form) {
-            btnConfirm.addEventListener('click', (e) => {
+            btnConfirm.addEventListener('click', async (e) => {
                 e.preventDefault();
-                
-                const name = document.getElementById('demo-name').value;
-                const email = document.getElementById('demo-email').value;
-                const teamSize = document.getElementById('demo-team-size').value;
-                
-                if (!name || !email || !teamSize) {
-                    alert('Lütfen tüm alanları doldurun.');
+                var name = '';
+                var email = '';
+                var company = '';
+                var nameEl = form.querySelector('input[name="name"]') || form.querySelector('#demo-name');
+                var emailEl = form.querySelector('input[name="email"]') || form.querySelector('#demo-email');
+                var companyEl = form.querySelector('input[name="company"]') || form.querySelector('#demo-company');
+                if (nameEl) name = String(nameEl.value || '').trim();
+                if (emailEl) email = String(emailEl.value || '').trim();
+                if (companyEl) company = String(companyEl.value || '').trim();
+
+                if (!name || !email) {
+                    var dm = (window.__translations && window.__currentLang && window.__translations[window.__currentLang] && window.__translations[window.__currentLang].demoModal) ? window.__translations[window.__currentLang].demoModal : null;
+                    alert(dm && dm.fillAll ? dm.fillAll : 'Lütfen tüm alanları doldurun.');
                     return;
                 }
-                
-                // Here you would typically send the data to your backend
-                console.log('Demo Request:', {
-                    name,
-                    email,
-                    teamSize,
-                    date: selectedDate,
-                    time: selectedTime
-                });
-                
-                // Show success message
-                btnConfirm.textContent = '✓ Talebiniz Alındı!';
-                btnConfirm.style.background = 'linear-gradient(135deg, #10b981 0%, #059669 100%)';
-                
-                // Reset form after 2 seconds
-                setTimeout(() => {
-                    form.reset();
-                    form.style.display = 'none';
-                    selectedDate = null;
-                    selectedTime = null;
-                    document.querySelectorAll('.calendar-day.selected').forEach(el => {
-                        el.classList.remove('selected');
-                    });
-                    document.querySelectorAll('.time-slot.selected').forEach(el => {
-                        el.classList.remove('selected');
-                    });
-                    updateSelectedDateInfo();
-                    renderTimeSlots();
-                    closeDemoModal();
-                    
-                    // Reset button
-                    setTimeout(() => {
-                        btnConfirm.textContent = 'Onayla';
+
+                var dm = getDemoModal();
+                var dateStr = '';
+                if (selectedDate && dm.monthNames && dm.weekdaysFull) {
+                    dateStr = selectedDate.getDate() + ' ' + dm.monthNames[selectedDate.getMonth()] + ' ' + selectedDate.getFullYear() + ' ' + dm.weekdaysFull[selectedDate.getDay()];
+                }
+                var payload = {
+                    name: name,
+                    email: email,
+                    company: company,
+                    date: dateStr,
+                    time: selectedTime || '',
+                    language: window.__currentLang || 'en',
+                };
+
+                var originalText = btnConfirm.textContent;
+                btnConfirm.disabled = true;
+                btnConfirm.textContent = (dm && dm.sending) ? dm.sending : 'Sending...';
+
+                try {
+                    await submitDemoRequest(payload);
+                    btnConfirm.textContent = '✓ ' + ((dm && dm.requestReceived) ? dm.requestReceived : 'Request received!');
+                    btnConfirm.style.background = 'linear-gradient(135deg, #10b981 0%, #059669 100%)';
+
+                    setTimeout(function () {
+                        form.reset();
+                        form.style.display = 'none';
+                        selectedDate = null;
+                        selectedTime = null;
+                        document.querySelectorAll('.calendar-day.selected').forEach(function (el) { el.classList.remove('selected'); });
+                        document.querySelectorAll('.time-slot.selected').forEach(function (el) { el.classList.remove('selected'); });
+                        updateSelectedDateInfo();
+                        renderTimeSlots();
+                        closeDemoModal();
+                        btnConfirm.disabled = false;
+                        dm = getDemoModal();
+                        btnConfirm.textContent = (dm && dm.confirm) ? dm.confirm : 'Onayla';
                         btnConfirm.style.background = '';
-                    }, 100);
-                }, 2000);
+                    }, 2000);
+                } catch (err) {
+                    console.error('Demo submit error:', err);
+                    btnConfirm.disabled = false;
+                    btnConfirm.textContent = originalText;
+                    dm = getDemoModal();
+                    alert((dm && dm.sendError) ? dm.sendError : 'Could not send. Please try again or contact us directly.');
+                }
             });
         }
     };
-    
+
+    window.refreshDemoModalLang = function () {
+        renderCalendar();
+        const dm = getDemoModal();
+        const selectedDateText = document.getElementById('selected-date-text');
+        if (selectedDateText && !selectedDate) selectedDateText.textContent = dm.selectDate;
+        const noDateEl = document.getElementById('no-date-selected-p') || document.querySelector('.time-slots .no-date-selected');
+        if (noDateEl) noDateEl.textContent = dm.selectDateFirst;
+        const timeSlots = document.getElementById('time-slots');
+        if (timeSlots && !selectedDate) {
+            const p = timeSlots.querySelector('.no-date-selected');
+            if (p) p.textContent = dm.selectDateFirst;
+        }
+    };
+
     // Calendar navigation
     const prevMonthBtn = document.getElementById('prev-month');
     const nextMonthBtn = document.getElementById('next-month');
@@ -569,5 +663,5 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    console.log('🤖 Ayşe AI Landing Page Loaded Successfully!');
+    console.log('🤖 Caralo AI Landing Page Loaded Successfully!');
 });

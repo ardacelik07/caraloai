@@ -1,4 +1,4 @@
-# Ayşe AI - Landing Page
+# Caralo AI - Landing Page
 
 Modern ve profesyonel landing page tasarımı.
 
@@ -70,6 +70,23 @@ landing-page/
 
 ### Renkleri Değiştirme
 `styles.css` dosyasındaki `:root` değişkenlerini düzenleyin.
+
+## 📬 Demo Talepleri Nereye Gider?
+
+Demo formu (isim, e-posta, tarih, saat) `script.js` içindeki **`window.DEMO_SUBMIT_CONFIG`** ile yönetilir.
+
+### 1) E-posta (Formspree) – önerilen
+- [formspree.io](https://formspree.io) adresinden ücretsiz form oluştur.
+- Form ID’yi kopyala (örn. `xeqwqkab`).
+- `script.js` içinde `DEMO_SUBMIT_CONFIG` bulun; `formspreeId: 'BURAYA_YAPIŞTIR'` yapın.
+- Her demo talebi belirttiğin e-posta adresine düşer.
+
+### 2) Kendi API’niz
+- `method: 'api'` yapın, `apiUrl: 'https://your-api.com/api/demo'` gibi kendi endpoint’inizi yazın.
+- Backend’iniz `POST` ile JSON alır: `name`, `email`, `date`, `time`, `language`.
+
+### 3) Sadece konsol (geliştirme)
+- `method: 'none'` yapın; veri sadece tarayıcı konsoluna yazılır.
 
 ## 📧 İletişim
 

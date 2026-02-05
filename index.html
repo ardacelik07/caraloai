@@ -1,25 +1,152 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ayşe AI - Otomotiv Satış Asistanınız</title>
+    <title>Caralo AI - Otomotiv Satış Asistanınız</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <style>
+        .nav-right {
+            display: flex;
+            align-items: center;
+            margin-left: auto;
+            gap: 28px;
+            padding-left: 56px;
+            padding-right: 0;
+        }
+        .language-switcher {
+            display: flex;
+            align-items: center;
+            margin-left: auto;
+            position: relative;
+        }
+        .lang-trigger {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px 10px 14px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: rgba(255, 255, 255, 0.07);
+            color: #fff;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            outline: none;
+            backdrop-filter: blur(12px);
+            transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+            font-family: inherit;
+        }
+        .lang-trigger:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.35);
+        }
+        .lang-trigger:focus {
+            border-color: rgba(99, 102, 241, 0.8);
+            box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.25);
+        }
+        .lang-trigger .lang-flag {
+            font-size: 1.25rem;
+            line-height: 1;
+        }
+        .lang-trigger .lang-chevron {
+            font-size: 10px;
+            opacity: 0.8;
+            margin-left: 4px;
+            transition: transform 0.2s;
+        }
+        .language-switcher.open .lang-chevron {
+            transform: rotate(180deg);
+        }
+        .lang-dropdown-menu {
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            min-width: 160px;
+            padding: 6px;
+            background: rgba(15, 15, 25, 0.98);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(16px);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .lang-dropdown-menu[hidden] {
+            display: none !important;
+        }
+        .lang-dropdown-menu button {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            padding: 10px 12px;
+            border: none;
+            border-radius: 8px;
+            background: transparent;
+            color: #e2e8f0;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            text-align: left;
+            font-family: inherit;
+            transition: background 0.15s, color 0.15s;
+        }
+        .lang-dropdown-menu button:hover {
+            background: rgba(99, 102, 241, 0.2);
+            color: #fff;
+        }
+        .lang-dropdown-menu button .opt-flag {
+            font-size: 1.2rem;
+        }
+        .lang-dropdown-menu button.active {
+            background: rgba(99, 102, 241, 0.25);
+            color: #fff;
+        }
+        .lang-select-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            opacity: 0;
+            pointer-events: none;
+        }
+    </style>
 </head>
 <body>
     <!-- Navigation -->
     <nav class="navbar">
         <div class="container nav-container">
             <a href="#" class="logo">
-                <img src="images/caralo.png" alt="Ayşe AI" class="logo-img">
+                <img src="images/caralo.png" alt="Caralo AI" class="logo-img">
             </a>
-            <div class="nav-links">
-                <a href="#features">Özellikler</a>
-                <a href="#how-it-works">Nasıl Çalışır</a>
-                <a href="#contact" class="btn btn-nav" id="demo-request-btn">Demo İste</a>
+            <div class="nav-right">
+                <div class="nav-links">
+                    <a href="#features" data-i18n="nav.features">Özellikler</a>
+                    <a href="#how-it-works" data-i18n="nav.how">Nasıl Çalışır</a>
+                    <a href="#contact" class="btn btn-nav" id="demo-request-btn" data-i18n="nav.demo">Demo İste</a>
+                </div>
+                <div class="language-switcher" id="language-switcher">
+                    <button type="button" class="lang-trigger" id="lang-trigger" aria-haspopup="true" aria-expanded="false" aria-label="Dil seçin">
+                        <span class="lang-flag" id="lang-flag">🇺🇸</span>
+                        <span class="lang-name" id="lang-name">English</span>
+                        <span class="lang-chevron">▼</span>
+                    </button>
+                    <div class="lang-dropdown-menu" id="lang-dropdown-menu" role="menu" hidden>
+                        <button type="button" role="menuitem" data-lang="en"><span class="opt-flag">🇺🇸</span> English</button>
+                        <button type="button" role="menuitem" data-lang="tr"><span class="opt-flag">🇹🇷</span> Türkçe</button>
+                        <button type="button" role="menuitem" data-lang="de"><span class="opt-flag">🇩🇪</span> Deutsch</button>
+                    </div>
+                    <select id="language-select" class="lang-select-hidden" aria-label="Language">
+                        <option value="en" selected>English</option>
+                        <option value="tr">Türkçe</option>
+                        <option value="de">Deutsch</option>
+                    </select>
+                </div>
             </div>
             <button class="mobile-menu-btn" aria-label="Menu">
                 <span></span>
@@ -28,9 +155,9 @@
             </button>
         </div>
         <div class="mobile-nav">
-            <a href="#features">Özellikler</a>
-            <a href="#how-it-works">Nasıl Çalışır</a>
-            <a href="#contact" class="btn btn-nav" id="demo-request-btn-mobile">Demo İste</a>
+            <a href="#features" data-i18n="nav.features">Özellikler</a>
+            <a href="#how-it-works" data-i18n="nav.how">Nasıl Çalışır</a>
+            <a href="#contact" class="btn btn-nav" id="demo-request-btn-mobile" data-i18n="nav.demo">Demo İste</a>
         </div>
     </nav>
 
@@ -42,49 +169,49 @@
         </div>
         <div class="container hero-container">
             <div class="hero-content">
-                <div class="hero-badge">
+                <div class="hero-badge" data-i18n="hero.badge">
                     <span class="badge-icon">🚗</span>
                     <span>Otomotiv Bayileri İçin AI Satış Asistanı</span>
                 </div>
-                <h1 class="hero-title">
+                <h1 class="hero-title" data-i18n="hero.title">
                     Showroom'unuzun 
                     <span class="gradient-text">7/24 Açık</span> 
                     Satış Danışmanı
                 </h1>
-                <p class="hero-description">
-                    Ayşe AI, otomobil bayileri için tasarlanmış yapay zeka satış asistanı. 
+                <p class="hero-description" data-i18n="hero.desc">
+                    Caralo AI, otomobil bayileri için tasarlanmış yapay zeka satış asistanı. 
                     Araç fiyatları, teknik özellikler, kampanyalar hakkında müşterilerle konuşur,
                     test sürüşü randevusu alır ve sıcak müşterileri size yönlendirir.
                 </p>
                 <div class="hero-cta">
                     <a href="#contact" class="btn btn-primary btn-large" id="hero-demo-btn">
-                        <span>Ücretsiz Demo</span>
+                        <span data-i18n="hero.ctaPrimary">Ücretsiz Demo</span>
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M5 12h14M12 5l7 7-7 7"/>
                         </svg>
                     </a>
-                    <a href="#how-it-works" class="btn btn-secondary btn-large">
+                    <a href="#call" class="btn btn-secondary btn-large" id="hero-call-btn">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <circle cx="12" cy="12" r="10"/>
                             <polygon points="10 8 16 12 10 16 10 8" fill="currentColor"/>
                         </svg>
-                        <span>Nasıl Çalışır?</span>
+                        <span data-i18n="hero.ctaSecondary">Konuş</span>
                     </a>
                 </div>
                 <div class="hero-stats">
                     <div class="stat">
                         <span class="stat-number">%40</span>
-                        <span class="stat-label">Daha Fazla Randevu</span>
+                        <span class="stat-label" data-i18n="hero.stat1">Daha Fazla Randevu</span>
                     </div>
                     <div class="stat-divider"></div>
                     <div class="stat">
                         <span class="stat-number">7/24</span>
-                        <span class="stat-label">Kesintisiz Hizmet</span>
+                        <span class="stat-label" data-i18n="hero.stat2">Kesintisiz Hizmet</span>
                     </div>
                     <div class="stat-divider"></div>
                     <div class="stat">
                         <span class="stat-number">%100</span>
-                        <span class="stat-label">Türkçe Konuşma</span>
+                        <span class="stat-label" data-i18n="hero.stat3">Türkçe Konuşma</span>
                     </div>
                 </div>
             </div>
@@ -95,21 +222,21 @@
                             <div class="caller-avatar">
                                 <span>🤖</span>
                             </div>
-                            <div class="caller-name">Ayşe AI</div>
-                            <div class="call-status">Görüşme devam ediyor...</div>
+                            <div class="caller-name" data-i18n="phone.callName">Caralo AI</div>
+                            <div class="call-status" data-i18n="phone.callStatus">Görüşme devam ediyor...</div>
                             <div class="call-timer">02:34</div>
                             <div class="call-transcript">
                                 <div class="message ai">
-                                    <span class="speaker">Ayşe:</span>
-                                    Merhaba, X Showroom'dan arıyorum. Size nasıl yardımcı olabilirim?
+                                    <span class="speaker" data-i18n="phone.msg1Speaker">Caralo:</span>
+                                    <span data-i18n="phone.msg1Text">Merhaba, X Showroom'dan arıyorum. Size nasıl yardımcı olabilirim?</span>
                                 </div>
                                 <div class="message customer">
-                                    <span class="speaker">Müşteri:</span>
-                                    Tonale fiyatları hakkında bilgi alabilir miyim?
+                                    <span class="speaker" data-i18n="phone.msg2Speaker">Müşteri:</span>
+                                    <span data-i18n="phone.msg2Text">Tonale fiyatları hakkında bilgi alabilir miyim?</span>
                                 </div>
                                 <div class="message ai">
-                                    <span class="speaker">Ayşe:</span>
-                                    Tabii, Tonale yaklaşık iki buçuk milyon lira civarında...
+                                    <span class="speaker" data-i18n="phone.msg3Speaker">Caralo:</span>
+                                    <span data-i18n="phone.msg3Text">Tabii, Tonale yaklaşık iki buçuk milyon lira civarında...</span>
                                 </div>
                             </div>
                             <div class="call-controls">
@@ -196,22 +323,22 @@
                 <div class="floating-card card-1">
                     <div class="card-icon">🔥</div>
                     <div class="card-content">
-                        <div class="card-title">Sıcak Müşteri</div>
-                        <div class="card-value">Lead Skor: 85</div>
+                        <div class="card-title" data-i18n="phone.card1Title">Sıcak Müşteri</div>
+                        <div class="card-value" data-i18n="phone.card1Value">Lead Skor: 85</div>
                     </div>
                 </div>
                 <div class="floating-card card-2">
                     <div class="card-icon">📅</div>
                     <div class="card-content">
-                        <div class="card-title">Randevu Alındı</div>
-                        <div class="card-value">Yarın 14:00</div>
+                        <div class="card-title" data-i18n="phone.card2Title">Randevu Alındı</div>
+                        <div class="card-value" data-i18n="phone.card2Value">Yarın 14:00</div>
                     </div>
                 </div>
                 <div class="floating-card card-3">
                     <div class="card-icon">📱</div>
                     <div class="card-content">
-                        <div class="card-title">WhatsApp Takip</div>
-                        <div class="card-value">Otomatik Gönderim</div>
+                        <div class="card-title" data-i18n="phone.card3Title">WhatsApp Takip</div>
+                        <div class="card-value" data-i18n="phone.card3Value">Otomatik Gönderim</div>
                     </div>
                 </div>
             </div>
@@ -239,25 +366,25 @@
     <section class="automotive-focus">
         <div class="container">
             <div class="auto-grid">
-                <div class="auto-card">
+                <div class="auto-card" data-i18n-group="auto.card1">
                     <div class="auto-icon">🚙</div>
-                    <h3>Araç Bilgisi</h3>
-                    <p>Motor, donanım, yakıt tüketimi, bagaj hacmi... Tüm teknik detayları müşteriye anlatır.</p>
+                    <h3 data-i18n="auto.card1.title">Araç Bilgisi</h3>
+                    <p data-i18n="auto.card1.desc">Motor, donanım, yakıt tüketimi, bagaj hacmi... Tüm teknik detayları müşteriye anlatır.</p>
                 </div>
-                <div class="auto-card">
+                <div class="auto-card" data-i18n-group="auto.card2">
                     <div class="auto-icon">💰</div>
-                    <h3>Fiyat & Kampanya</h3>
-                    <p>Güncel fiyat listeleri, takas indirimleri ve kredi seçeneklerini anında sunar.</p>
+                    <h3 data-i18n="auto.card2.title">Fiyat & Kampanya</h3>
+                    <p data-i18n="auto.card2.desc">Güncel fiyat listeleri, takas indirimleri ve kredi seçeneklerini anında sunar.</p>
                 </div>
-                <div class="auto-card">
+                <div class="auto-card" data-i18n-group="auto.card3">
                     <div class="auto-icon">🏎️</div>
-                    <h3>Test Sürüşü</h3>
-                    <p>Müşteriyi ikna eder ve otomatik olarak test sürüşü randevusu oluşturur.</p>
+                    <h3 data-i18n="auto.card3.title">Test Sürüşü</h3>
+                    <p data-i18n="auto.card3.desc">Müşteriyi ikna eder ve otomatik olarak test sürüşü randevusu oluşturur.</p>
                 </div>
-                <div class="auto-card">
+                <div class="auto-card" data-i18n-group="auto.card4">
                     <div class="auto-icon">📊</div>
-                    <h3>Lead Skorlama</h3>
-                    <p>Her görüşmeyi analiz eder: Sıcak müşteri mi, sadece bilgi mi topluyor?</p>
+                    <h3 data-i18n="auto.card4.title">Lead Skorlama</h3>
+                    <p data-i18n="auto.card4.desc">Her görüşmeyi analiz eder: Sıcak müşteri mi, sadece bilgi mi topluyor?</p>
                 </div>
             </div>
         </div>
@@ -267,10 +394,10 @@
     <section id="features" class="features">
         <div class="container">
             <div class="section-header">
-                <span class="section-badge">Özellikler</span>
-                <h2 class="section-title">Satış Ekibinizin <span class="gradient-text">Süper Gücü</span></h2>
-                <p class="section-description">
-                    Ayşe AI, müşteri görüşmelerinden randevu yönetimine kadar 
+                <span class="section-badge" data-i18n="features.badge">Özellikler</span>
+                <h2 class="section-title" data-i18n="features.title">Satış Ekibinizin <span class="gradient-text">Süper Gücü</span></h2>
+                <p class="section-description" data-i18n="features.desc">
+                    Caralo AI, müşteri görüşmelerinden randevu yönetimine kadar 
                     tüm süreçleri otomatikleştirir.
                 </p>
             </div>
@@ -282,8 +409,8 @@
                             <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/>
                         </svg>
                     </div>
-                    <h3 class="feature-title">Sesli Görüşme</h3>
-                    <p class="feature-description">
+                    <h3 class="feature-title" data-i18n="features.card1.title">Sesli Görüşme</h3>
+                    <p class="feature-description" data-i18n="features.card1.desc">
                         Gerçek bir insan gibi Türkçe konuşur. Müşteri sorularını anlar ve doğal yanıtlar verir.
                     </p>
                 </div>
@@ -294,8 +421,8 @@
                             <path d="M12 20V10M18 20V4M6 20v-4"/>
                         </svg>
                     </div>
-                    <h3 class="feature-title">Lead Puanlama</h3>
-                    <p class="feature-description">
+                    <h3 class="feature-title" data-i18n="features.card2.title">Lead Puanlama</h3>
+                    <p class="feature-description" data-i18n="features.card2.desc">
                         Her görüşmeyi analiz eder, müşterileri sıcak/ılımlı/soğuk olarak sınıflandırır.
                     </p>
                 </div>
@@ -309,8 +436,8 @@
                             <line x1="3" y1="10" x2="21" y2="10"/>
                         </svg>
                     </div>
-                    <h3 class="feature-title">Randevu Yönetimi</h3>
-                    <p class="feature-description">
+                    <h3 class="feature-title" data-i18n="features.card3.title">Randevu Yönetimi</h3>
+                    <p class="feature-description" data-i18n="features.card3.desc">
                         Otomatik randevu alır, takvime ekler ve hatırlatma gönderir.
                     </p>
                 </div>
@@ -321,8 +448,8 @@
                             <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
                         </svg>
                     </div>
-                    <h3 class="feature-title">WhatsApp Entegrasyonu</h3>
-                    <p class="feature-description">
+                    <h3 class="feature-title" data-i18n="features.card4.title">WhatsApp Entegrasyonu</h3>
+                    <p class="feature-description" data-i18n="features.card4.desc">
                         Görüşme sonrası otomatik WhatsApp mesajı ve takip hatırlatmaları.
                     </p>
                 </div>
@@ -335,8 +462,8 @@
                             <line x1="12" y1="17" x2="12.01" y2="17"/>
                         </svg>
                     </div>
-                    <h3 class="feature-title">Bilgi Bankası (RAG)</h3>
-                    <p class="feature-description">
+                    <h3 class="feature-title" data-i18n="features.card5.title">Bilgi Bankası (RAG)</h3>
+                    <p class="feature-description" data-i18n="features.card5.desc">
                         Fiyat listeleri, teknik özellikler ve kampanyaları anında müşteriye aktarır.
                     </p>
                 </div>
@@ -347,8 +474,8 @@
                             <path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/>
                         </svg>
                     </div>
-                    <h3 class="feature-title">Outbound Arama</h3>
-                    <p class="feature-description">
+                    <h3 class="feature-title" data-i18n="features.card6.title">Outbound Arama</h3>
+                    <p class="feature-description" data-i18n="features.card6.desc">
                         Potansiyel müşterilere otomatik arama yaparak ilk teması sağlar. Reklamlardan gelen telefon numaraları otomatik olarak sisteme akar ve aranır.
                     </p>
                 </div>
@@ -361,8 +488,8 @@
                             <path d="M2 12l10 5 10-5"/>
                         </svg>
                     </div>
-                    <h3 class="feature-title">Otomatik Öğrenme</h3>
-                    <p class="feature-description">
+                    <h3 class="feature-title" data-i18n="features.card7.title">Otomatik Öğrenme</h3>
+                    <p class="feature-description" data-i18n="features.card7.desc">
                         Her görüşmeden öğrenir, başarılı satış tekniklerini analiz eder ve kendini sürekli geliştirir.
                     </p>
                 </div>
@@ -375,8 +502,8 @@
                             <line x1="6" y1="20" x2="6" y2="14"/>
                         </svg>
                     </div>
-                    <h3 class="feature-title">Gelişmiş Dashboard</h3>
-                    <p class="feature-description">
+                    <h3 class="feature-title" data-i18n="features.card8.title">Gelişmiş Dashboard</h3>
+                    <p class="feature-description" data-i18n="features.card8.desc">
                         En yoğun saatleri, en çok ilgilenen modelleri ve müşteri itirazlarını detaylı analizlerle gösterir.
                     </p>
                 </div>
@@ -388,8 +515,8 @@
                             <path d="M9 12l2 2 4-4"/>
                         </svg>
                     </div>
-                    <h3 class="feature-title">CRM Entegrasyonları</h3>
-                    <p class="feature-description">
+                    <h3 class="feature-title" data-i18n="features.card9.title">CRM Entegrasyonları</h3>
+                    <p class="feature-description" data-i18n="features.card9.desc">
                         HubSpot, Salesforce, Google Sheets ve diğer sistemlerle entegrasyon. Reklamlardan gelen telefon numaraları otomatik olarak sisteme akar ve aranır.
                     </p>
                 </div>
@@ -401,16 +528,16 @@
     <section id="how-it-works" class="how-it-works">
         <div class="container">
             <div class="section-header">
-                <span class="section-badge">Nasıl Çalışır?</span>
-                <h2 class="section-title">4 Adımda <span class="gradient-text">Satışlarınızı Artırın</span></h2>
+                <span class="section-badge" data-i18n="how.badge">Nasıl Çalışır?</span>
+                <h2 class="section-title" data-i18n="how.title">4 Adımda <span class="gradient-text">Satışlarınızı Artırın</span></h2>
             </div>
             
             <div class="steps">
                 <div class="step">
                     <div class="step-number">01</div>
                     <div class="step-content">
-                        <h3>Bağlantıyı Kuralım</h3>
-                        <p>Mevcut telefon sisteminize Ayşe AI'ı bağlayalım. Twilio veya mevcut santral ile entegre olur.</p>
+                        <h3 data-i18n="how.step1.title">Bağlantıyı Kuralım</h3>
+                        <p data-i18n="how.step1.desc">Mevcut telefon sisteminize Caralo AI'ı bağlayalım. Twilio veya mevcut santral ile entegre olur.</p>
                     </div>
                     <div class="step-visual">
                         <div class="step-icon">🔌</div>
@@ -420,8 +547,8 @@
                 <div class="step">
                     <div class="step-number">02</div>
                     <div class="step-content">
-                        <h3>Bilgi Yükleyin</h3>
-                        <p>Fiyat listesi, teknik özellikler ve kampanya bilgilerini yükleyin. AI bunları öğrenir.</p>
+                        <h3 data-i18n="how.step2.title">Bilgi Yükleyin</h3>
+                        <p data-i18n="how.step2.desc">Fiyat listesi, teknik özellikler ve kampanya bilgilerini yükleyin. AI bunları öğrenir.</p>
                     </div>
                     <div class="step-visual">
                         <div class="step-icon">📚</div>
@@ -431,8 +558,8 @@
                 <div class="step">
                     <div class="step-number">03</div>
                     <div class="step-content">
-                        <h3>CRM Entegrasyonu</h3>
-                        <p>HubSpot, Salesforce gibi CRM sistemlerinizle entegre edin. Reklamlardan gelen telefon numaraları otomatik olarak sisteme akar ve aranır.</p>
+                        <h3 data-i18n="how.step3.title">CRM Entegrasyonu</h3>
+                        <p data-i18n="how.step3.desc">HubSpot, Salesforce gibi CRM sistemlerinizle entegre edin. Reklamlardan gelen telefon numaraları otomatik olarak sisteme akar ve aranır.</p>
                     </div>
                     <div class="step-visual">
                         <div class="step-icon">🔗</div>
@@ -442,8 +569,8 @@
                 <div class="step">
                     <div class="step-number">04</div>
                     <div class="step-content">
-                        <h3>Satışları İzleyin</h3>
-                        <p>Dashboard'dan görüşmeleri, randevuları ve lead skorlarını anlık takip edin.</p>
+                        <h3 data-i18n="how.step4.title">Satışları İzleyin</h3>
+                        <p data-i18n="how.step4.desc">Dashboard'dan görüşmeleri, randevuları ve lead skorlarını anlık takip edin.</p>
                     </div>
                     <div class="step-visual">
                         <div class="step-icon">📊</div>
@@ -457,8 +584,8 @@
     <section class="dashboard-preview">
         <div class="container">
             <div class="section-header">
-                <span class="section-badge">Dashboard</span>
-                <h2 class="section-title">Tüm Veriler <span class="gradient-text">Tek Ekranda</span></h2>
+                <span class="section-badge" data-i18n="dashboard.badge">Dashboard</span>
+                <h2 class="section-title" data-i18n="dashboard.title">Tüm Veriler <span class="gradient-text">Tek Ekranda</span></h2>
             </div>
             <div class="dashboard-mockup">
                 <div class="dashboard-frame">
@@ -468,30 +595,30 @@
                             <span class="control yellow"></span>
                             <span class="control green"></span>
                         </div>
-                        <div class="dashboard-url">dashboard.ayseai.com</div>
+                        <div class="dashboard-url" data-i18n="dashboard.url">dashboard.caraloai.com</div>
                     </div>
                     <div class="dashboard-content">
                         <div class="dash-sidebar">
-                            <div class="dash-logo">🤖 Ayşe AI</div>
+                            <div class="dash-logo" data-i18n="dashboard.logo">🤖 Caralo AI</div>
                             <div class="dash-menu">
-                                <div class="dash-menu-item active">📊 Dashboard</div>
-                                <div class="dash-menu-item">📞 Görüşmeler</div>
-                                <div class="dash-menu-item">📅 Randevular</div>
-                                <div class="dash-menu-item">📱 WhatsApp</div>
+                                <div class="dash-menu-item active" data-i18n="dashboard.menuDashboard">📊 Dashboard</div>
+                                <div class="dash-menu-item" data-i18n="dashboard.menuCalls">📞 Görüşmeler</div>
+                                <div class="dash-menu-item" data-i18n="dashboard.menuAppointments">📅 Randevular</div>
+                                <div class="dash-menu-item" data-i18n="dashboard.menuWhatsApp">📱 WhatsApp</div>
                             </div>
                         </div>
                         <div class="dash-main">
                             <div class="dash-cards">
                                 <div class="dash-card">
-                                    <div class="dash-card-title">Toplam Arama</div>
+                                    <div class="dash-card-title" data-i18n="dashboard.cardCalls">Toplam Arama</div>
                                     <div class="dash-card-value">156</div>
                                 </div>
                                 <div class="dash-card">
-                                    <div class="dash-card-title">Randevu</div>
+                                    <div class="dash-card-title" data-i18n="dashboard.cardAppointments">Randevu</div>
                                     <div class="dash-card-value">24</div>
                                 </div>
                                 <div class="dash-card">
-                                    <div class="dash-card-title">Ort. Skor</div>
+                                    <div class="dash-card-title" data-i18n="dashboard.cardScore">Ort. Skor</div>
                                     <div class="dash-card-value">68</div>
                                 </div>
                             </div>
@@ -517,13 +644,13 @@
     <section id="contact" class="cta">
         <div class="container">
             <div class="cta-content">
-                <h2>Satışlarınızı <span class="gradient-text">Dönüştürmeye</span> Hazır mısınız?</h2>
-                <p>15 dakikalık ücretsiz demo ile Ayşe AI'ın gücünü keşfedin.</p>
+                <h2 data-i18n="cta.title">Satışlarınızı <span class="gradient-text">Dönüştürmeye</span> Hazır mısınız?</h2>
+                <p data-i18n="cta.desc">15 dakikalık ücretsiz demo ile Caralo AI'ın gücünü keşfedin.</p>
                 <form class="cta-form">
-                    <input type="text" placeholder="Şirket Adı" required>
-                    <input type="email" placeholder="E-posta Adresiniz" required>
-                    <input type="tel" placeholder="Telefon Numaranız" required>
-                    <button type="submit" class="btn btn-primary btn-large">
+                    <input type="text" placeholder="Şirket Adı" data-i18n-placeholder="cta.company" required>
+                    <input type="email" placeholder="E-posta Adresiniz" data-i18n-placeholder="cta.email" required>
+                    <input type="tel" placeholder="Telefon Numaranız" data-i18n-placeholder="cta.phone" required>
+                    <button type="submit" class="btn btn-primary btn-large" data-i18n="cta.button">
                         Demo Talep Et
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M5 12h14M12 5l7 7-7 7"/>
@@ -540,35 +667,35 @@
             <div class="footer-content">
                 <div class="footer-brand">
                     <a href="#" class="logo">
-                        <img src="images/caralo.png" alt="Ayşe AI" class="logo-img">
+                        <img src="images/caralo.png" alt="Caralo AI" class="logo-img">
                     </a>
-                    <p>Türkiye'nin ilk AI otomotiv satış asistanı.</p>
+                    <p data-i18n="footer.tagline">Türkiye'nin ilk AI otomotiv satış asistanı.</p>
                 </div>
                 <div class="footer-links">
                     <div class="footer-column">
-                        <h4>Ürün</h4>
-                        <a href="#features">Özellikler</a>
-                        <a href="#how-it-works">Nasıl Çalışır</a>
+                        <h4 data-i18n="footer.product">Ürün</h4>
+                        <a href="#features" data-i18n="nav.features">Özellikler</a>
+                        <a href="#how-it-works" data-i18n="nav.how">Nasıl Çalışır</a>
                     </div>
                     <div class="footer-column">
-                        <h4>Şirket</h4>
-                        <a href="#">Hakkımızda</a>
+                        <h4 data-i18n="footer.company">Şirket</h4>
+                        <a href="#" data-i18n="footer.about">Hakkımızda</a>
                         <a href="#">Blog</a>
-                        <a href="#">Kariyer</a>
+                        <a href="#" data-i18n="footer.career">Kariyer</a>
                     </div>
                     <div class="footer-column">
-                        <h4>Destek</h4>
-                        <a href="#">Dokümantasyon</a>
-                        <a href="#">SSS</a>
-                        <a href="#">İletişim</a>
+                        <h4 data-i18n="footer.support">Destek</h4>
+                        <a href="#" data-i18n="footer.docs">Dokümantasyon</a>
+                        <a href="#" data-i18n="footer.faq">SSS</a>
+                        <a href="#" data-i18n="footer.contact">İletişim</a>
                     </div>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2026 Ayşe AI. Tüm hakları saklıdır.</p>
+                <p data-i18n="footer.rights">&copy; 2026 Caralo AI. Tüm hakları saklıdır.</p>
                 <div class="footer-legal">
-                    <a href="#">Gizlilik Politikası</a>
-                    <a href="#">Kullanım Koşulları</a>
+                    <a href="#" data-i18n="footer.privacy">Gizlilik Politikası</a>
+                    <a href="#" data-i18n="footer.terms">Kullanım Koşulları</a>
                 </div>
             </div>
         </div>
@@ -578,7 +705,7 @@
     <div id="demo-modal" class="demo-modal">
         <div class="demo-modal-overlay"></div>
         <div class="demo-modal-content">
-            <button class="demo-modal-close" aria-label="Kapat">
+            <button class="demo-modal-close" aria-label="Kapat" data-i18n-aria-label="demoModal.closeLabel">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M18 6L6 18M6 6l12 12"/>
                 </svg>
@@ -589,28 +716,28 @@
                 <div class="demo-info-panel">
                     <div class="demo-brand">
                         <div class="demo-logo">🤖</div>
-                        <div class="demo-brand-name">Ayşe AI</div>
+                        <div class="demo-brand-name">Caralo AI</div>
                     </div>
-                    <h2 class="demo-title">Ayşe AI Canlı Demo</h2>
-                    <p class="demo-description">
-                        Ayşe AI'ın en zor sorularınızı ve itirazlarınızı nasıl yönettiğini canlı izleyin ve çok daha fazlasını keşfedin!
+                    <h2 class="demo-title" data-i18n="demoModal.title">Caralo AI Canlı Demo</h2>
+                    <p class="demo-description" data-i18n="demoModal.description">
+                        Caralo AI'ın en zor sorularınızı ve itirazlarınızı nasıl yönettiğini canlı izleyin ve çok daha fazlasını keşfedin!
                     </p>
                     <div class="demo-details" id="demo-details">
                         <div class="demo-detail-item">
                             <span class="demo-detail-icon">✓</span>
-                            <span>Onay gerekli</span>
+                            <span data-i18n="demoModal.approvalRequired">Onay gerekli</span>
                         </div>
                         <div class="demo-detail-item">
                             <span class="demo-detail-icon">🕒</span>
-                            <span>30 dakika</span>
+                            <span data-i18n="demoModal.duration">30 dakika</span>
                         </div>
                         <div class="demo-detail-item">
                             <span class="demo-detail-icon">🔗</span>
-                            <span>Organizatörün varsayılan uygulaması</span>
+                            <span data-i18n="demoModal.organizerApp">Organizatörün varsayılan uygulaması</span>
                         </div>
                         <div class="demo-detail-item">
                             <span class="demo-detail-icon">🌍</span>
-                            <span>Europe/Istanbul</span>
+                            <span data-i18n="demoModal.timezone">Europe/Istanbul</span>
                         </div>
                     </div>
                 </div>
@@ -623,13 +750,13 @@
                         <button class="calendar-nav-btn" id="next-month">›</button>
                     </div>
                     <div class="calendar-weekdays">
-                        <div>PAZ</div>
-                        <div>PZT</div>
-                        <div>SAL</div>
-                        <div>ÇAR</div>
-                        <div>PER</div>
-                        <div>CUM</div>
-                        <div>CMT</div>
+                        <div data-i18n="demoModal.weekday0">PAZ</div>
+                        <div data-i18n="demoModal.weekday1">PZT</div>
+                        <div data-i18n="demoModal.weekday2">SAL</div>
+                        <div data-i18n="demoModal.weekday3">ÇAR</div>
+                        <div data-i18n="demoModal.weekday4">PER</div>
+                        <div data-i18n="demoModal.weekday5">CUM</div>
+                        <div data-i18n="demoModal.weekday6">CMT</div>
                     </div>
                     <div class="calendar-days" id="calendar-days"></div>
                 </div>
@@ -641,30 +768,34 @@
                     </div>
                     
                     <div class="time-format-toggle">
-                        <button class="time-toggle-btn" data-format="12">12 sa</button>
-                        <button class="time-toggle-btn active" data-format="24">24 sa</button>
+                        <button class="time-toggle-btn" data-format="12" data-i18n="demoModal.timeFormat12">12 sa</button>
+                        <button class="time-toggle-btn active" data-format="24" data-i18n="demoModal.timeFormat24">24 sa</button>
                     </div>
                     
                     <div class="time-slots" id="time-slots">
-                        <p class="no-date-selected">Lütfen önce bir tarih seçin</p>
+                        <p class="no-date-selected" id="no-date-selected-p">Lütfen önce bir tarih seçin</p>
                     </div>
                     
                     <div class="demo-form" id="demo-form" style="display: none;">
                         <div class="form-group">
-                            <label for="demo-name">Adınız *</label>
+                            <label for="demo-name" data-i18n="demoModal.nameLabel">Adınız *</label>
                             <input type="text" id="demo-name" name="name" required>
                         </div>
                         <div class="form-group">
-                            <label for="demo-email">Email *</label>
+                            <label for="demo-email" data-i18n="demoModal.emailLabel">Email *</label>
                             <input type="email" id="demo-email" name="email" required>
                         </div>
+                        <div class="form-group">
+                            <label for="demo-company" data-i18n="demoModal.companyLabel">Şirket ismi</label>
+                            <input type="text" id="demo-company" name="company" placeholder="">
+                        </div>
         
-                        <p class="form-disclaimer">
+                        <p class="form-disclaimer" data-i18n="demoModal.termsDisclaimer">
                             Devam ederek <a href="#">Şartlar</a> ve <a href="#">Gizlilik Politikası</a>'nı kabul etmiş olursunuz.
                         </p>
                         <div class="form-actions">
-                            <button type="button" class="btn-back" id="btn-back">Geri</button>
-                            <button type="submit" class="btn-confirm" id="btn-confirm">Onayla</button>
+                            <button type="button" class="btn-back" id="btn-back" data-i18n="demoModal.back">Geri</button>
+                            <button type="submit" class="btn-confirm" id="btn-confirm" data-i18n="demoModal.confirm">Onayla</button>
                         </div>
                     </div>
                 </div>
@@ -672,42 +803,618 @@
         </div>
     </div>
 
+    <script>
+        const translations = {
+            en: {
+                nav: {
+                    features: 'Features',
+                    how: 'How It Works',
+                    demo: 'Get a Demo',
+                },
+                hero: {
+                    badge: 'AI Sales Assistant for Auto Dealers',
+                    title: `Your Showroom's <span class="gradient-text">24/7</span> Sales Advisor`,
+                    desc: 'Caralo AI speaks with customers about prices, specs, campaigns, books test drives, and routes hot leads to you.',
+                    ctaPrimary: 'Free Demo',
+                    ctaSecondary: 'Talk to Caralo AI',
+                    stat1: 'More Appointments',
+                    stat2: 'Always On',
+                    stat3: 'English & Turkish',
+                },
+                auto: {
+                    card1: { title: 'Vehicle Info', desc: 'Explains engine, trims, fuel use, trunk space—every spec customers ask.' },
+                    card2: { title: 'Price & Campaigns', desc: 'Shares price lists, trade-in discounts, and financing options instantly.' },
+                    card3: { title: 'Test Drives', desc: 'Convinces the customer and books test drive appointments automatically.' },
+                    card4: { title: 'Lead Scoring', desc: 'Analyzes each call to see who is hot and who is just browsing.' },
+                },
+                features: {
+                    badge: 'Features',
+                    title: `Your Sales Team's <span class="gradient-text">Superpower</span>`,
+                    desc: 'Caralo AI automates the journey from first call to scheduled visit.',
+                    card1: { title: 'Voice Calls', desc: 'Speaks naturally like a human. Understands questions and answers instantly.' },
+                    card2: { title: 'Lead Scoring', desc: 'Classifies customers as hot / warm / cold after each conversation.' },
+                    card3: { title: 'Appointment Booking', desc: 'Books automatically, adds to calendar, and sends reminders.' },
+                    card4: { title: 'WhatsApp Follow-up', desc: 'Sends automatic WhatsApp messages and reminders after calls.' },
+                    card5: { title: 'Knowledge Base (RAG)', desc: 'Delivers prices, specs, and campaigns to customers in seconds.' },
+                    card6: { title: 'Outbound Calling', desc: 'Auto-calls inbound leads from ads and handles the first touch.' },
+                    card7: { title: 'Self-Learning', desc: 'Learns from every call and improves winning sales patterns.' },
+                    card8: { title: 'Advanced Dashboard', desc: 'Shows peak hours, top interests, and objections with rich analytics.' },
+                    card9: { title: 'CRM Integrations', desc: 'HubSpot, Salesforce, Google Sheets, and more—leads flow in automatically.' },
+                },
+                how: {
+                    badge: 'How It Works',
+                    title: 'Boost Sales in 4 Steps',
+                    step1: { title: 'Connect', desc: 'Plug Caralo AI into your phone system (Twilio or existing PBX).' },
+                    step2: { title: 'Upload Info', desc: 'Load price lists, specs, campaigns, and inventory. AI learns it instantly.' },
+                    step3: { title: 'CRM Integration', desc: 'Sync with HubSpot, Salesforce, etc. Ad leads flow in and get called.' },
+                    step4: { title: 'Track Sales', desc: 'Monitor calls, appointments, and lead scores from the dashboard.' },
+                },
+                cta: {
+                    title: 'Ready to <span class="gradient-text">Transform</span> Your Sales?',
+                    desc: 'Discover Caralo AI with a 15-minute free demo.',
+                    company: 'Company Name',
+                    email: 'Your Email',
+                    phone: 'Your Phone',
+                    button: 'Request Demo',
+                },
+                footer: {
+                    tagline: "Türkiye'nin ilk AI otomotiv satış asistanı.",
+                    product: 'Product',
+                    company: 'Company',
+                    about: 'About Us',
+                    career: 'Careers',
+                    support: 'Support',
+                    docs: 'Documentation',
+                    faq: 'FAQ',
+                    contact: 'Contact',
+                    rights: '© 2026 Caralo AI. All rights reserved.',
+                    privacy: 'Privacy Policy',
+                    terms: 'Terms of Use',
+                },
+                phone: {
+                    callName: 'Caralo AI',
+                    callStatus: 'Call in progress...',
+                    msg1Speaker: 'Caralo:',
+                    msg1Text: "Hello, I'm calling from X Showroom. How can I help you?",
+                    msg2Speaker: 'Customer:',
+                    msg2Text: 'Can I get info on Tonale prices?',
+                    msg3Speaker: 'Caralo:',
+                    msg3Text: 'Sure, the Tonale is around 2.5 million lira...',
+                    card1Title: 'Hot Lead',
+                    card1Value: 'Lead Score: 85',
+                    card2Title: 'Appointment Set',
+                    card2Value: 'Tomorrow 2:00 PM',
+                    card3Title: 'WhatsApp Follow-up',
+                    card3Value: 'Auto-send',
+                },
+                dashboard: {
+                    badge: 'Dashboard',
+                    title: 'All Data <span class="gradient-text">on One Screen</span>',
+                    url: 'dashboard.caraloai.com',
+                    logo: '🤖 Caralo AI',
+                    menuDashboard: '📊 Dashboard',
+                    menuCalls: '📞 Calls',
+                    menuAppointments: '📅 Appointments',
+                    menuWhatsApp: '📱 WhatsApp',
+                    cardCalls: 'Total Calls',
+                    cardAppointments: 'Appointments',
+                    cardScore: 'Avg. Score',
+                },
+                vapiButton: {
+                    idleTitle: 'Try Now',
+                    idleSubtitle: 'Talk to Caralo AI',
+                    loadingTitle: 'Connecting...',
+                    loadingSubtitle: 'Please wait',
+                    activeTitle: 'Call Active',
+                    activeSubtitle: 'Tap to end',
+                },
+                demoModal: {
+                    title: 'Caralo AI Live Demo',
+                    description: 'Watch live how Caralo AI handles your toughest questions and objections, and discover much more!',
+                    approvalRequired: 'Approval required',
+                    duration: '30 minutes',
+                    organizerApp: "Organizer's default application",
+                    timezone: 'Europe/Istanbul',
+                    selectDate: 'Select date',
+                    selectDateFirst: 'Please select a date first',
+                    timeFormat12: '12 hr',
+                    timeFormat24: '24 hr',
+                    nameLabel: 'Your name *',
+                    emailLabel: 'Email *',
+                    companyLabel: 'Company name',
+                    termsDisclaimer: 'By continuing you agree to the <a href="#">Terms</a> and <a href="#">Privacy Policy</a>.',
+                    back: 'Back',
+                    confirm: 'Confirm',
+                    closeLabel: 'Close',
+                    weekday0: 'Sun', weekday1: 'Mon', weekday2: 'Tue', weekday3: 'Wed', weekday4: 'Thu', weekday5: 'Fri', weekday6: 'Sat',
+                    monthNames: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+                    weekdaysFull: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+                    fillAll: 'Please fill in all required fields.',
+                    sending: 'Sending...',
+                    requestReceived: 'Request received!',
+                    sendError: 'Could not send. Please try again or contact us directly.',
+                },
+            },
+            tr: {
+                nav: { features: 'Özellikler', how: 'Nasıl Çalışır', demo: 'Demo İste' },
+                hero: {
+                    badge: 'Otomotiv Bayileri İçin AI Satış Asistanı',
+                    title: "Showroom'unuzun <span class=\"gradient-text\">7/24 Açık</span> Satış Danışmanı",
+                    desc: 'Caralo AI, otomobil bayileri için tasarlanmış yapay zeka satış asistanı. Araç fiyatları, teknik özellikler, kampanyalar hakkında konuşur, test sürüşü alır ve sıcak müşterileri size yönlendirir.',
+                    ctaPrimary: 'Ücretsiz Demo',
+                    ctaSecondary: 'Caralo AI ile konuş',
+                    stat1: 'Daha Fazla Randevu',
+                    stat2: 'Kesintisiz Hizmet',
+                    stat3: 'Türkçe Konuşma',
+                },
+                auto: {
+                    card1: { title: 'Araç Bilgisi', desc: 'Motor, donanım, yakıt tüketimi, bagaj hacmi... Tüm teknik detayları anlatır.' },
+                    card2: { title: 'Fiyat & Kampanya', desc: 'Güncel fiyatlar, takas indirimleri ve kredi seçeneklerini sunar.' },
+                    card3: { title: 'Test Sürüşü', desc: 'İkna eder ve otomatik test sürüşü randevusu oluşturur.' },
+                    card4: { title: 'Lead Skorlama', desc: 'Her görüşmeyi analiz eder: sıcak mı, sadece bilgi mi topluyor?' },
+                },
+                features: {
+                    badge: 'Özellikler',
+                    title: 'Satış Ekibinizin <span class="gradient-text">Süper Gücü</span>',
+                    desc: 'Caralo AI, müşteri görüşmelerinden randevu yönetimine kadar tüm süreçleri otomatikleştirir.',
+                    card1: { title: 'Sesli Görüşme', desc: 'Gerçek bir insan gibi konuşur. Soruları anlar ve doğal yanıtlar verir.' },
+                    card2: { title: 'Lead Puanlama', desc: 'Her görüşmeyi analiz eder, sıcak/ılımlı/soğuk olarak sınıflandırır.' },
+                    card3: { title: 'Randevu Yönetimi', desc: 'Otomatik randevu alır, takvime ekler ve hatırlatma gönderir.' },
+                    card4: { title: 'WhatsApp Entegrasyonu', desc: 'Görüşme sonrası otomatik WhatsApp mesajı ve takip hatırlatmaları.' },
+                    card5: { title: 'Bilgi Bankası (RAG)', desc: 'Fiyat listeleri, teknik özellikler ve kampanyaları anında iletir.' },
+                    card6: { title: 'Outbound Arama', desc: 'Potansiyel müşterilere otomatik arama yapar, reklam lead’lerini arar.' },
+                    card7: { title: 'Otomatik Öğrenme', desc: 'Her görüşmeden öğrenir, satış tekniklerini geliştirir.' },
+                    card8: { title: 'Gelişmiş Dashboard', desc: 'Yoğun saatleri, ilgi alanlarını ve itirazları analiz eder.' },
+                    card9: { title: 'CRM Entegrasyonları', desc: 'HubSpot, Salesforce, Google Sheets ve diğer sistemlerle entegrasyon.' },
+                },
+                how: {
+                    badge: 'Nasıl Çalışır?',
+                    title: '4 Adımda Satışlarınızı Artırın',
+                    step1: { title: 'Bağlantıyı Kuralım', desc: "Telefon sisteminize Caralo AI'ı bağlayalım. Twilio veya santral." },
+                    step2: { title: 'Bilgi Yükleyin', desc: 'Fiyat listesi, teknik özellikler ve kampanyaları yükleyin.' },
+                    step3: { title: 'CRM Entegrasyonu', desc: 'HubSpot, Salesforce vb. ile entegre edin; reklam lead’leri akar.' },
+                    step4: { title: 'Satışları İzleyin', desc: "Görüşmeleri, randevuları ve lead skorlarını dashboard'da izleyin." },
+                },
+                cta: {
+                    title: 'Satışlarınızı <span class="gradient-text">Dönüştürmeye</span> Hazır mısınız?',
+                    desc: "15 dakikalık ücretsiz demo ile Caralo AI'ın gücünü keşfedin.",
+                    company: 'Şirket Adı',
+                    email: 'E-posta Adresiniz',
+                    phone: 'Telefon Numaranız',
+                    button: 'Demo Talep Et',
+                },
+                footer: {
+                    tagline: "Türkiye'nin ilk AI otomotiv satış asistanı.",
+                    product: 'Ürün',
+                    company: 'Şirket',
+                    about: 'Hakkımızda',
+                    career: 'Kariyer',
+                    support: 'Destek',
+                    docs: 'Dokümantasyon',
+                    faq: 'SSS',
+                    contact: 'İletişim',
+                    rights: '© 2026 Caralo AI. Tüm hakları saklıdır.',
+                    privacy: 'Gizlilik Politikası',
+                    terms: 'Kullanım Koşulları',
+                },
+                phone: {
+                    callName: 'Caralo AI',
+                    callStatus: 'Görüşme devam ediyor...',
+                    msg1Speaker: 'Caralo:',
+                    msg1Text: "Merhaba, X Showroom'dan arıyorum. Size nasıl yardımcı olabilirim?",
+                    msg2Speaker: 'Müşteri:',
+                    msg2Text: 'Tonale fiyatları hakkında bilgi alabilir miyim?',
+                    msg3Speaker: 'Caralo:',
+                    msg3Text: 'Tabii, Tonale yaklaşık iki buçuk milyon lira civarında...',
+                    card1Title: 'Sıcak Müşteri',
+                    card1Value: 'Lead Skor: 85',
+                    card2Title: 'Randevu Alındı',
+                    card2Value: 'Yarın 14:00',
+                    card3Title: 'WhatsApp Takip',
+                    card3Value: 'Otomatik Gönderim',
+                },
+                dashboard: {
+                    badge: 'Dashboard',
+                    title: 'Tüm Veriler <span class="gradient-text">Tek Ekranda</span>',
+                    url: 'dashboard.caraloai.com',
+                    logo: '🤖 Caralo AI',
+                    menuDashboard: '📊 Dashboard',
+                    menuCalls: '📞 Görüşmeler',
+                    menuAppointments: '📅 Randevular',
+                    menuWhatsApp: '📱 WhatsApp',
+                    cardCalls: 'Toplam Arama',
+                    cardAppointments: 'Randevu',
+                    cardScore: 'Ort. Skor',
+                },
+                vapiButton: {
+                    idleTitle: 'Şimdi Dene',
+                    idleSubtitle: 'Caralo AI ile konuş',
+                    loadingTitle: 'Bağlanıyor...',
+                    loadingSubtitle: 'Lütfen bekleyin',
+                    activeTitle: 'Görüşme Aktif',
+                    activeSubtitle: 'Bitirmek için tıkla',
+                },
+                demoModal: {
+                    title: 'Caralo AI Canlı Demo',
+                    description: "Caralo AI'ın en zor sorularınızı ve itirazlarınızı nasıl yönettiğini canlı izleyin ve çok daha fazlasını keşfedin!",
+                    approvalRequired: 'Onay gerekli',
+                    duration: '30 dakika',
+                    organizerApp: 'Organizatörün varsayılan uygulaması',
+                    timezone: 'Europe/Istanbul',
+                    selectDate: 'Tarih seçin',
+                    selectDateFirst: 'Lütfen önce bir tarih seçin',
+                    timeFormat12: '12 sa',
+                    timeFormat24: '24 sa',
+                    nameLabel: 'Adınız *',
+                    emailLabel: 'Email *',
+                    companyLabel: 'Şirket ismi',
+                    termsDisclaimer: 'Devam ederek <a href="#">Şartlar</a> ve <a href="#">Gizlilik Politikası</a>\'nı kabul etmiş olursunuz.',
+                    back: 'Geri',
+                    confirm: 'Onayla',
+                    closeLabel: 'Kapat',
+                    weekday0: 'PAZ', weekday1: 'PZT', weekday2: 'SAL', weekday3: 'ÇAR', weekday4: 'PER', weekday5: 'CUM', weekday6: 'CMT',
+                    monthNames: ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'],
+                    weekdaysFull: ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'],
+                    fillAll: 'Lütfen tüm zorunlu alanları doldurun.',
+                    sending: 'Gönderiliyor...',
+                    requestReceived: 'Talebiniz Alındı!',
+                    sendError: 'Gönderilemedi. Lütfen tekrar deneyin veya doğrudan iletişime geçin.',
+                },
+            },
+            de: {
+                nav: { features: 'Funktionen', how: 'So funktioniert es', demo: 'Demo anfordern' },
+                hero: {
+                    badge: 'KI-Verkaufsassistent für Autohaus',
+                    title: `Ihr Showroom, <span class="gradient-text">24/7</span> geöffnet`,
+                    desc: 'Caralo AI spricht über Preise, Spezifikationen und Aktionen, bucht Probefahrten und leitet heiße Leads weiter.',
+                    ctaPrimary: 'Kostenlose Demo',
+                    ctaSecondary: 'Mit Caralo AI sprechen',
+                    stat1: 'Mehr Termine',
+                    stat2: 'Immer erreichbar',
+                    stat3: 'Englisch & Türkisch',
+                },
+                auto: {
+                    card1: { title: 'Fahrzeuginfo', desc: 'Motor, Ausstattung, Verbrauch, Kofferraum – alle technischen Details.' },
+                    card2: { title: 'Preis & Aktionen', desc: 'Preislisten, Eintauschvorteile und Finanzierungen sofort teilen.' },
+                    card3: { title: 'Probefahrt', desc: 'Überzeugt Kunden und bucht automatisch Probefahrten.' },
+                    card4: { title: 'Lead-Scoring', desc: 'Analysiert jedes Gespräch: heiß oder nur informieren?' },
+                },
+                features: {
+                    badge: 'Funktionen',
+                    title: 'Die <span class="gradient-text">Superkraft</span> Ihres Teams',
+                    desc: 'Caralo AI automatisiert den Weg vom ersten Call bis zum Termin.',
+                    card1: { title: 'Sprachgespräche', desc: 'Spricht natürlich wie ein Mensch. Versteht Fragen sofort.' },
+                    card2: { title: 'Lead-Scoring', desc: 'Kategorisiert Leads in heiß / warm / kalt nach jedem Call.' },
+                    card3: { title: 'Terminbuchung', desc: 'Bucht automatisch, trägt in den Kalender ein und erinnert.' },
+                    card4: { title: 'WhatsApp Follow-up', desc: 'Sendet automatische WhatsApp-Nachrichten und Erinnerungen.' },
+                    card5: { title: 'Wissensbasis (RAG)', desc: 'Liefert Preise, Spezifikationen und Aktionen in Sekunden.' },
+                    card6: { title: 'Outbound Calls', desc: 'Ruft Anzeigen-Leads automatisch an und übernimmt den Erstkontakt.' },
+                    card7: { title: 'Selbstlernend', desc: 'Lernt aus jedem Gespräch und verbessert Verkaufsmuster.' },
+                    card8: { title: 'Erweitertes Dashboard', desc: 'Zeigt Stoßzeiten, Interessen und Einwände mit Analytics.' },
+                    card9: { title: 'CRM-Integrationen', desc: 'HubSpot, Salesforce, Google Sheets u.a.; Leads fließen ein.' },
+                },
+                how: {
+                    badge: 'So funktioniert es',
+                    title: 'In 4 Schritten zu mehr Sales',
+                    step1: { title: 'Verbinden', desc: 'Caralo AI mit Ihrer Telefonanlage verbinden (Twilio oder PBX).' },
+                    step2: { title: 'Wissen hochladen', desc: 'Preislisten, Spezifikationen, Aktionen, Bestand laden.' },
+                    step3: { title: 'CRM-Integration', desc: 'Mit HubSpot, Salesforce etc. synchronisieren; Anzeigen-Leads fließen ein.' },
+                    step4: { title: 'Sales tracken', desc: 'Calls, Termine und Lead-Scores im Dashboard verfolgen.' },
+                },
+                cta: {
+                    title: 'Bereit, Ihre <span class="gradient-text">Sales zu transformieren</span>?',
+                    desc: 'Erleben Sie Caralo AI in einer 15-minütigen kostenlosen Demo.',
+                    company: 'Firmenname',
+                    email: 'Ihre E-Mail',
+                    phone: 'Ihre Telefonnummer',
+                    button: 'Demo anfordern',
+                },
+                footer: {
+                    tagline: 'Der erste KI-Verkaufsassistent für Autohäuser in der Türkei.',
+                    product: 'Produkt',
+                    company: 'Unternehmen',
+                    about: 'Über uns',
+                    career: 'Karriere',
+                    support: 'Support',
+                    docs: 'Dokumentation',
+                    faq: 'FAQ',
+                    contact: 'Kontakt',
+                    rights: '© 2026 Caralo AI. Alle Rechte vorbehalten.',
+                    privacy: 'Datenschutz',
+                    terms: 'Nutzungsbedingungen',
+                },
+                phone: {
+                    callName: 'Caralo AI',
+                    callStatus: 'Anruf läuft...',
+                    msg1Speaker: 'Caralo:',
+                    msg1Text: 'Hallo, ich rufe vom X Showroom an. Wie kann ich helfen?',
+                    msg2Speaker: 'Kunde:',
+                    msg2Text: 'Kann ich Infos zu den Tonale-Preisen bekommen?',
+                    msg3Speaker: 'Caralo:',
+                    msg3Text: 'Gern, der Tonale liegt bei etwa 2,5 Millionen Lira...',
+                    card1Title: 'Heißer Lead',
+                    card1Value: 'Lead-Score: 85',
+                    card2Title: 'Termin vereinbart',
+                    card2Value: 'Morgen 14:00',
+                    card3Title: 'WhatsApp Follow-up',
+                    card3Value: 'Auto-Versand',
+                },
+                dashboard: {
+                    badge: 'Dashboard',
+                    title: 'Alle Daten <span class="gradient-text">auf einen Blick</span>',
+                    url: 'dashboard.caraloai.com',
+                    logo: '🤖 Caralo AI',
+                    menuDashboard: '📊 Dashboard',
+                    menuCalls: '📞 Anrufe',
+                    menuAppointments: '📅 Termine',
+                    menuWhatsApp: '📱 WhatsApp',
+                    cardCalls: 'Anrufe gesamt',
+                    cardAppointments: 'Termine',
+                    cardScore: 'Ø Score',
+                },
+                vapiButton: {
+                    idleTitle: 'Jetzt testen',
+                    idleSubtitle: 'Mit Caralo AI sprechen',
+                    loadingTitle: 'Verbinde...',
+                    loadingSubtitle: 'Bitte warten',
+                    activeTitle: 'Anruf aktiv',
+                    activeSubtitle: 'Tippen zum Beenden',
+                },
+                demoModal: {
+                    title: 'Caralo AI Live-Demo',
+                    description: 'Sehen Sie live, wie Caralo AI Ihre schwierigsten Fragen und Einwände handhabt – und entdecken Sie mehr!',
+                    approvalRequired: 'Bestätigung erforderlich',
+                    duration: '30 Minuten',
+                    organizerApp: 'Standard-App des Organisators',
+                    timezone: 'Europe/Istanbul',
+                    selectDate: 'Datum wählen',
+                    selectDateFirst: 'Bitte wählen Sie zuerst ein Datum',
+                    timeFormat12: '12 Std.',
+                    timeFormat24: '24 Std.',
+                    nameLabel: 'Ihr Name *',
+                    emailLabel: 'E-Mail *',
+                    companyLabel: 'Firmenname',
+                    termsDisclaimer: 'Mit dem Fortfahren akzeptieren Sie die <a href="#">AGB</a> und die <a href="#">Datenschutzerklärung</a>.',
+                    back: 'Zurück',
+                    confirm: 'Bestätigen',
+                    closeLabel: 'Schließen',
+                    weekday0: 'SO', weekday1: 'MO', weekday2: 'DI', weekday3: 'MI', weekday4: 'DO', weekday5: 'FR', weekday6: 'SA',
+                    monthNames: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
+                    weekdaysFull: ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'],
+                    fillAll: 'Bitte füllen Sie alle Pflichtfelder aus.',
+                    sending: 'Wird gesendet...',
+                    requestReceived: 'Anfrage erhalten!',
+                    sendError: 'Senden fehlgeschlagen. Bitte erneut versuchen oder uns direkt kontaktieren.',
+                },
+            },
+        };
+
+        function getValue(obj, path) {
+            return path.split('.').reduce((acc, key) => (acc && acc[key] !== undefined ? acc[key] : null), obj);
+        }
+
+        var LANG_FLAGS = { en: '\uD83C\uDDFA\uD83C\uDDF8', tr: '\uD83C\uDDF9\uD83C\uDDF7', de: '\uD83C\uDDE9\uD83C\uDDEA' };
+
+        function applyTranslations(lang) {
+            const dict = translations[lang];
+            if (!dict) return;
+            window.__currentLang = lang;
+            document.documentElement.lang = lang;
+            var flagEl = document.getElementById('lang-flag');
+            if (flagEl) flagEl.textContent = LANG_FLAGS[lang] || LANG_FLAGS.en;
+
+            document.querySelectorAll('[data-i18n]').forEach((el) => {
+                const key = el.dataset.i18n;
+                const val = getValue(dict, key);
+                if (val) el.innerHTML = val;
+            });
+
+            document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+                const key = el.dataset.i18nPlaceholder;
+                const val = getValue(dict, key);
+                if (val) el.setAttribute('placeholder', val);
+            });
+
+            document.querySelectorAll('[data-i18n-aria-label]').forEach((el) => {
+                const key = el.getAttribute('data-i18n-aria-label');
+                const val = getValue(dict, key);
+                if (val) el.setAttribute('aria-label', val);
+            });
+
+            if (typeof window.refreshDemoModalLang === 'function') window.refreshDemoModalLang(lang);
+
+            var triggerName = document.getElementById('lang-name');
+            var triggerFlag = document.getElementById('lang-flag');
+            var names = { en: 'English', tr: 'Türkçe', de: 'Deutsch' };
+            if (triggerName) triggerName.textContent = names[lang] || names.en;
+            if (triggerFlag) triggerFlag.textContent = LANG_FLAGS[lang] || LANG_FLAGS.en;
+            document.querySelectorAll('.lang-dropdown-menu button[role="menuitem"]').forEach(function(btn) {
+                btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+            });
+        }
+
+        window.__translations = translations;
+        window.__applyTranslations = applyTranslations;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            var select = document.getElementById('language-select');
+            var trigger = document.getElementById('lang-trigger');
+            var menu = document.getElementById('lang-dropdown-menu');
+            var switcher = document.getElementById('language-switcher');
+
+            applyTranslations('en');
+            if (select) select.value = 'en';
+
+            function closeDropdown() {
+                if (menu) menu.setAttribute('hidden', '');
+                if (trigger) trigger.setAttribute('aria-expanded', 'false');
+                if (switcher) switcher.classList.remove('open');
+            }
+
+            function openDropdown() {
+                if (menu) menu.removeAttribute('hidden');
+                if (trigger) trigger.setAttribute('aria-expanded', 'true');
+                if (switcher) switcher.classList.add('open');
+            }
+
+            if (trigger && menu) {
+                trigger.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    var isOpen = menu.hasAttribute('hidden');
+                    if (isOpen) openDropdown(); else closeDropdown();
+                });
+            }
+
+            document.querySelectorAll('.lang-dropdown-menu button[role="menuitem"]').forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    var lang = this.getAttribute('data-lang');
+                    if (lang) {
+                        applyTranslations(lang);
+                        if (select) select.value = lang;
+                        closeDropdown();
+                    }
+                });
+            });
+
+            document.addEventListener('click', function() { closeDropdown(); });
+            if (switcher) switcher.addEventListener('click', function(e) { e.stopPropagation(); });
+
+            // Hero "Caralo AI ile konuş" butonu -> Vapi çağrısını başlatır
+            var heroCallBtn = document.getElementById('hero-call-btn');
+            if (heroCallBtn) {
+                heroCallBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    if (typeof window.startVapiCall === 'function') {
+                        window.startVapiCall();
+                    }
+                });
+            }
+        });
+    </script>
     <script src="script.js"></script>
     
     <!-- Vapi Button Widget -->
     <script>
       var vapiInstance = null;
       const assistant = "f7abb271-e6d5-4fdc-8bea-7c9ea347d7bd";
-      // IMPORTANT: Use PUBLIC API Key (starts with 'pk_') for frontend, NOT private key
-      // Get it from: Vapi Dashboard → Settings → API Keys → Public Key
-      const apiKey = "76473afb-6fd2-44d8-affc-6b040bd924d3"; // Replace with your pk_... key from Vapi Dashboard
-      
-      const buttonConfig = {
-        position: "bottom-right",
-        offset: "40px",
-        width: "60px",
-        height: "60px",
-        idle: {
-          color: `rgb(99, 102, 241)`, // Landing page mor temasına uygun
-          type: "pill",
-          title: "Şimdi Dene",
-          subtitle: "Ayşe AI ile konuş",
-          icon: `https://unpkg.com/lucide-static@0.321.0/icons/phone.svg`,
-        },
-        loading: {
-          color: `rgb(139, 92, 246)`, // Biraz daha açık mor
-          type: "pill",
-          title: "Bağlanıyor...",
-          subtitle: "Lütfen bekleyin",
-          icon: `https://unpkg.com/lucide-static@0.321.0/icons/loader-2.svg`,
-        },
-        active: {
-          color: `rgb(239, 68, 68)`, // Kırmızı - görüşme aktif
-          type: "pill",
-          title: "Görüşme Aktif",
-          subtitle: "Bitirmek için tıkla",
-          icon: `https://unpkg.com/lucide-static@0.321.0/icons/phone-off.svg`,
-        },
+      const apiKey = "76473afb-6fd2-44d8-affc-6b040bd924d3";
+
+      function getVapiButtonConfig(lang) {
+        var t = (window.__translations && window.__translations[lang] && window.__translations[lang].vapiButton)
+          ? window.__translations[lang].vapiButton
+          : { idleTitle: 'Try Now', idleSubtitle: 'Talk to Caralo AI', loadingTitle: 'Connecting...', loadingSubtitle: 'Please wait', activeTitle: 'Call Active', activeSubtitle: 'Tap to end' };
+        return {
+          position: "bottom-right",
+          offset: "40px",
+          width: "60px",
+          height: "60px",
+          idle: {
+            color: "rgb(99, 102, 241)",
+            type: "pill",
+            title: t.idleTitle,
+            subtitle: t.idleSubtitle,
+            icon: "https://unpkg.com/lucide-static@0.321.0/icons/phone.svg",
+          },
+          loading: {
+            color: "rgb(139, 92, 246)",
+            type: "pill",
+            title: t.loadingTitle,
+            subtitle: t.loadingSubtitle,
+            icon: "https://unpkg.com/lucide-static@0.321.0/icons/loader-2.svg",
+          },
+          active: {
+            color: "rgb(239, 68, 68)",
+            type: "pill",
+            title: t.activeTitle,
+            subtitle: t.activeSubtitle,
+            icon: "https://unpkg.com/lucide-static@0.321.0/icons/phone-off.svg",
+          },
+        };
+      }
+
+      function initVapiWidget(config) {
+        if (!window.vapiSDK || typeof window.vapiSDK.run !== "function") return null;
+        try {
+          var instance = window.vapiSDK.run({ apiKey: apiKey, assistant: assistant, config: config });
+          instance.on("call-start", function () { console.log("📞 Demo call started"); });
+          instance.on("call-end", function () { console.log("📴 Demo call ended"); });
+          instance.on("error", function (error) {
+            console.error("❌ Vapi SDK Error:", error);
+            if (error.type === "start-method-error") console.error("💡 Check API Key (pk_), Assistant ID, CORS");
+          });
+          return instance;
+        } catch (err) {
+          console.error("Vapi init error:", err);
+          return null;
+        }
+      }
+
+      var buttonConfig = getVapiButtonConfig(window.__currentLang || "en");
+
+      function findAndClickVapiButton() {
+        var btn = document.querySelector('.vapi-btn');
+        if (btn) {
+          btn.click();
+          return true;
+        }
+        var allDivs = document.querySelectorAll('body > div');
+        for (var i = 0; i < allDivs.length; i++) {
+          var div = allDivs[i];
+          var style = (div.getAttribute('style') || '').toLowerCase();
+          if (style.indexOf('position') !== -1 && style.indexOf('fixed') !== -1 && style.indexOf('bottom') !== -1 && style.indexOf('right') !== -1) {
+            var b = div.querySelector('button');
+            if (b) {
+              b.click();
+              return true;
+            }
+          }
+        }
+        return false;
+      }
+
+      /** Hero "Caralo AI ile konuş": Sadece sağ alttaki widget butonuna bir kez tıklar. Böylece başlatma ve kapatma hep widget üzerinden olur, state karışmaz. */
+      window.startVapiCall = function () {
+        if (findAndClickVapiButton()) return;
+        var attempts = 0;
+        var maxAttempts = 25;
+        var interval = setInterval(function () {
+          if (findAndClickVapiButton()) {
+            clearInterval(interval);
+            return;
+          }
+          attempts++;
+          if (attempts >= maxAttempts) clearInterval(interval);
+        }, 300);
+      };
+
+      window.updateVapiButtonText = function (lang) {
+        var t = (window.__translations && window.__translations[lang] && window.__translations[lang].vapiButton)
+          ? window.__translations[lang].vapiButton
+          : null;
+        if (!t) return;
+        var containers = document.querySelectorAll(
+          'body > div[style*="position: fixed"][style*="bottom"][style*="right"],' +
+          'body > div[style*="position: fixed"][style*="bottom-right"]'
+        );
+        containers.forEach(function (cont) {
+          var btn = cont.querySelector('button');
+          if (!btn) return;
+          var labels = btn.querySelectorAll('span, div');
+          var titleSet = false;
+          var subSet = false;
+          labels.forEach(function (el) {
+            if (el.querySelector && el.querySelector('svg')) return;
+            var text = (el.textContent || '').trim();
+            if (!text) return;
+            if (!titleSet) {
+              el.textContent = t.idleTitle;
+              titleSet = true;
+            } else if (!subSet) {
+              el.textContent = t.idleSubtitle;
+              subSet = true;
+            }
+          });
+        });
       };
 
       (function (d, t) {
@@ -720,57 +1427,23 @@
         s.parentNode.insertBefore(g, s);
 
         g.onload = function () {
-          // Validate API key format (warning only, don't block initialization)
           if (!apiKey || (!apiKey.startsWith('pk_') && !apiKey.startsWith('va_'))) {
-            console.warn('⚠️ API Key format warning. Public key should start with "pk_"');
-            console.warn('Current key:', apiKey);
-            console.warn('Get your public key from: Vapi Dashboard → Settings → API Keys → Public Key');
-            // Don't return - continue anyway to show button
+            console.warn('⚠️ Vapi: Use public key (pk_) from Dashboard → API Keys');
           }
-          
-          console.log('🔑 Initializing Vapi SDK with assistant:', assistant);
-          
-          try {
-            vapiInstance = window.vapiSDK.run({
-              apiKey: apiKey,
-              assistant: assistant,
-              config: buttonConfig,
+          vapiInstance = initVapiWidget(buttonConfig);
+          window.vapiInstance = vapiInstance;
+          setTimeout(function () {
+            var fixed = document.querySelectorAll('body > div');
+            var vapiLike = [];
+            fixed.forEach(function (div) {
+              var s = (div.getAttribute('style') || '');
+              if (s.indexOf('position') !== -1 && s.indexOf('fixed') !== -1 && s.indexOf('bottom') !== -1 && s.indexOf('right') !== -1)
+                vapiLike.push(div);
             });
-            
-            vapiInstance.on('call-start', () => {
-              console.log('📞 Demo call started');
-            });
-            
-            vapiInstance.on('call-end', () => {
-              console.log('📴 Demo call ended');
-            });
-            
-            vapiInstance.on('error', (error) => {
-              console.error('❌ Vapi SDK Error:', error);
-              console.error('Error Type:', error.type);
-              console.error('Error Stage:', error.stage);
-              if (error.error) {
-                console.error('Error Details:', error.error);
-                if (error.error.error) {
-                  console.error('Nested Error:', error.error.error);
-                }
-              }
-              
-              // Show user-friendly error message
-              if (error.type === 'start-method-error') {
-                console.error('💡 Possible causes:');
-                console.error('1. Invalid API Key (should start with pk_)');
-                console.error('2. Invalid Assistant ID');
-                console.error('3. CORS issue (check browser console)');
-                console.error('4. Network connectivity issue');
-              }
-            });
-            
-            console.log('✅ Vapi SDK initialized successfully');
-          } catch (error) {
-            console.error('❌ Failed to initialize Vapi SDK:', error);
-            // Show button anyway even if initialization fails
-          }
+            for (var i = 1; i < vapiLike.length; i++) {
+              try { vapiLike[i].remove(); } catch (e) {}
+            }
+          }, 800);
         };
       })(document, "script");
     </script>
